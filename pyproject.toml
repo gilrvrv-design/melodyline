@@ -3,6 +3,9 @@ name = "melodyline"
 version = "1.0.0"
 description = "Finds the melody in a MIDI file, note by note"
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Gil Vardi" }]
 requires-python = ">=3.10"
 dependencies = ["numpy>=1.26", "mido>=1.3"]
 

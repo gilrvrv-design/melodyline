@@ -86,3 +86,8 @@ pip install -e ".[dev]"
 pytest
 ruff check . && ruff format --check .
 ```
+
+## Licence
+
+[MIT](LICENSE), for the code and the trained model. The songs it learned from are not
+included and keep their own terms.
