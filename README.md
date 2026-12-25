@@ -7,7 +7,7 @@ instrument to another, sometimes in the middle of a bar, and the highest note is
 part of it. melodyline judges every note by itself and then joins the likeliest ones into
 one line.
 
-It is small (300 KB) and runs on an ordinary computer. It needs only numpy and mido.
+It is small (1.4 MB) and runs on an ordinary computer. It needs only numpy and mido.
 
 ## Using it
 
@@ -44,35 +44,55 @@ Where one player plays a single line alone for a bar or more, all of it counts a
 
 ## How well it does
 
-Measured on 86 songs the model never learned from. "Highest note" is the simple method of
-always taking the top note. The score is F1, which counts both missed and extra notes.
+Measured on songs the model never learned from, in versions gathered from the web after it
+was trained. "Highest note" is the simple method of always taking the top note. The score is
+F1, which counts both missed and extra notes.
 
-| Songs | melodyline | Highest note |
-|---|---|---|
-| 50 pop songs, two players swapping the melody note by note (bars with a marked melody) | 97% | 77% |
-| 6 piano rags | 98% | 89% |
-| 30 classical piano pieces | 93% | 83% |
+Well-known pieces whose melody is known, in every version found (two separate sets, 157
+versions of 51 pieces):
 
-Over all bars, the pop songs score 89%, against 64% for the highest note: many of the extra
-notes are in introductions and breaks, where the data marks no melody.
+| Players in the file | Versions | melodyline | Highest note |
+|---|---|---|---|
+| 1 | 29 | 93% | 91% |
+| 2 | 18 | 95% | 88% |
+| 3 or 4 | 23 | 90% | 68% |
+| 5 or more | 87 | 84% | 57% |
+
+Songs for a band with a singer, 121 songs: 93%, against 53% for the highest note.
+
+It was also checked for learning its songs by heart: on music it learned from it scores
+0.6 points more, on average, than on unseen music of the same kind. Transposing a piece,
+shuffling its players or making every note equally loud changes few of its answers (1% to
+8% of the melody's notes).
 
 ### Limits
 
-- **Songs for a full band are harder.** On 55 band songs with a singer, it scored about 85%.
-- In the rags and classical pieces, the right hand's top line was taken as the melody. That
-  is a convention, not a musician's marking.
-- Swapping the melody between two players was done by the test, not by a composer.
+- **Orchestral pieces are the hardest.** With five or more players and no singer it finds
+  about 84% of the melody, and some pieces far less.
+- With one player it is close to the highest note: in most of those test pieces the top
+  line of a piano part was taken as the melody, a convention and not a musician's marking.
 - Drums (channel 10) are ignored, and the first time signature is used for the whole file.
 - It reads MIDI, not recordings.
 
 ## What it learned from
 
+About 16,000 songs in 18,500 versions:
+
 - [CMU's melody data set](https://www.cs.cmu.edu/~music/data/melody-identification/) of pop
   songs (Z. Jiang and R. B. Dannenberg, SMC 2019; labels CC BY 4.0)
 - [POP909](https://github.com/music-x-lab/POP909-Dataset), pop songs arranged for piano
-- Folk songs from the corpus of [music21](https://github.com/cuthbertLab/music21), with
-  accompaniments made by a program
+- Folk songs and Bach chorales from the corpus of
+  [music21](https://github.com/cuthbertLab/music21)
 - Rags and classical piano pieces from the [Mutopia Project](https://www.mutopiaproject.org)
+- Art songs, orchestral movements and other public-domain scores, [PDMX](https://github.com/pnlong/PDMX)
+  among them
+- Band songs from the [Lakh MIDI data set](https://colinraffel.com/projects/lmd/) and from
+  karaoke files, where the words or a part's name say who sings
+- Other versions of songs whose melody was already known, found on the web and matched to
+  it note by note
+
+Much of the music for several players was made by a program from music for one or two:
+the melody given to one player or passed between them. Real versions count for more.
 
 No songs are kept in this repository, only what the model learned. The scripts it was
 trained with are in
