@@ -10,7 +10,7 @@ melody. Each note is judged on its own, in four steps:
    other trees give a better one.
 3. With three players or more, the player who carries the melody in each bar
    (melodyline.carrier): their notes are made likelier, the others' less.
-   In large ensembles without a clear lead, extra trees also weigh doubled lines
+   In large ensembles where few notes are sure, extra trees also weigh doubled lines
    (melodyline.orchestra).
 4. The line through the notes, one at a time, that has the most evidence for it
    (melodyline.path).
