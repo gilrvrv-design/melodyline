@@ -68,6 +68,9 @@ It was also checked for learning its songs by heart: on music it learned from it
 shuffling its players or making every note equally loud changes few of its answers (1% to
 8% of the melody's notes).
 
+Which files, how the right answers were made, and what these figures cannot show:
+[BENCHMARK.md](BENCHMARK.md).
+
 ### Limits
 
 - **Pieces of a few bars can go wrong.** Where a bass has notes of uneven length, in a
@@ -78,6 +81,9 @@ shuffling its players or making every note equally loud changes few of its answe
   about 86% of the melody, and some pieces far less.
 - With one player it is close to the highest note: in most of those test pieces the top
   line of a piano part was taken as the melody, a convention and not a musician's marking.
+- **A melody passed along inside a bar is followed less well** than one passed bar by
+  bar: with three players or more, one player is taken to carry it for the whole bar.
+- The melody's notes keep their lengths, so two of them may overlap.
 - Drums (channel 10) are ignored, and the first time signature is used for the whole file.
 - It reads MIDI, not recordings.
 
