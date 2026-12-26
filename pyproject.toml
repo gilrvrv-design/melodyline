@@ -1,6 +1,6 @@
 [project]
 name = "melodyline"
-version = "1.0.0"
+version = "1.1.0"
 description = "Finds the melody in a MIDI file, note by note"
 readme = "README.md"
 license = "MIT"

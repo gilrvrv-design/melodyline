@@ -1,4 +1,4 @@
-"""The three steps from notes to melody (``find_melody``)."""
+"""The steps from notes to melody (``find_melody``)."""
 
 from __future__ import annotations
 
@@ -7,6 +7,7 @@ from pathlib import Path
 
 import numpy as np
 
+from melodyline.carrier import carried
 from melodyline.clues import note_clues
 from melodyline.context import chances_around
 from melodyline.notes import Notes
@@ -35,6 +36,6 @@ def find_melody(
         return notes.source
     first, second = _trees()
     chance = first.chance(np.nan_to_num(note_clues(notes), nan=MISSING))
-    chance = second.chance(chances_around(notes, chance))
+    chance = carried(notes, second.chance(chances_around(notes, chance)))
     melody = {*best_line(notes, chance), *np.flatnonzero(notes.alone).tolist()}
     return [notes.source[i] for i in sorted(melody)]

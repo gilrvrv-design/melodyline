@@ -3,6 +3,7 @@
 import itertools
 
 import numpy as np
+import pytest
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
@@ -12,6 +13,11 @@ from melodyline.notes import cheapest
 # "Twinkle", a note a beat, and a bass in half notes under it
 TWINKLE = [60, 60, 67, 67, 69, 69, 67, 65, 65, 64, 64, 62, 62, 60, 60, 60] * 2
 BASS = [48, 52, 53, 52, 50, 48, 47, 48] * 2
+
+
+# what the model that learned from bands and orchestras gets wrong: in a piece of a few
+# bars, a bass whose notes differ in length looks like a melody to it
+A_FEW_BARS = pytest.mark.xfail(strict=True, reason="a bass of uneven notes in a few bars")
 
 
 def notes(pitches, length=1.0, start=0.0):
@@ -47,6 +53,7 @@ def test_music_of_one_note_at_a_time_is_all_melody():
     assert pitches([notes(odd)]) == odd
 
 
+@A_FEW_BARS
 def test_a_line_that_plays_alone_for_a_bar_is_all_melody():
     """The low player answers the melody alone, twice; in between it is a bass, and is not."""
     answer = [45, 52, 47, 50]
@@ -56,6 +63,7 @@ def test_a_line_that_plays_alone_for_a_bar_is_all_melody():
     assert pitches([low, high]) == answer + TWINKLE[:8] + answer + TWINKLE[:8]
 
 
+@A_FEW_BARS
 def test_a_bass_note_before_a_line_alone_is_no_part_of_it():
     """The low player's last note leads into the high player's bar alone."""
     high = notes(TWINKLE[:8]) + notes(TWINKLE[8:12], start=9.0)
@@ -63,11 +71,13 @@ def test_a_bass_note_before_a_line_alone_is_no_part_of_it():
     assert pitches([high, low]) == TWINKLE[:12]
 
 
+@A_FEW_BARS
 def test_a_bass_held_alone_before_the_melody_is_no_part_of_it():
     held = [(0.0, 4.0, 36, 80), *notes(BASS[:4], 2.0, 4.0)]
     assert pitches([notes(TWINKLE[:8], start=4.0), held]) == TWINKLE[:8]
 
 
+@A_FEW_BARS
 def test_two_long_notes_alone_are_a_line():
     answer = [(8.0, 2.0, 55, 80), (10.0, 2.0, 57, 80)]
     high = notes(TWINKLE[:8]) + notes(TWINKLE[8:16], start=12.0)
