@@ -5,6 +5,8 @@ measured it. They are research scripts, kept as they were run: dense, and checke
 not by tests. No song is here: every step that needs songs says where they come from.
 [TRIED.md](TRIED.md) lists what was tried and did not work.
 
+See [the two-player and vocal models](duets/README.md) for the 1.3.0 additions.
+
 ## What is needed
 
 - Python 3.13 with numpy, scipy, scikit-learn 1.10, mido and music21. `fit/keep_trees.py`
@@ -281,13 +283,3 @@ It keeps the highest reference pitch at a shared onset. It reads concert pitch,
 combines ties within a window, skips grace notes, sets all velocities to 80 and uses
 the opening meter. It is a reader for these scores, with no general MusicXML API.
 See [the benchmark](../BENCHMARK.md) for the scoring rule and limitations.
-
-## The band check in 1.2.2
-
-`src/melodyline/vocal.npz` holds two logistic regressions (`melodyline.vocal`): whether an
-arrangement is a band's, and whether its leading line is sung. `fit/vocal.py <Hauptstimme
-data> <karaoke notes .npz> <out.npz>` fits them from measures 41–80 of the 69 orchestral
-training movements and the karaoke training songs, and prints how many of each it
-recognises when scored by work and by song. It needs scikit-learn. The weights came
-with a contributed build, whose notes say a rebuild gave the same arrays; the fit was
-not run again here, and the karaoke file it reads is that build's repacking of `d6.pkl`.

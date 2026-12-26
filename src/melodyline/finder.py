@@ -10,6 +10,7 @@ import numpy as np
 from melodyline.carrier import carried
 from melodyline.clues import note_clues
 from melodyline.context import chances_around
+from melodyline.duets import duet_chance
 from melodyline.notes import Notes
 from melodyline.path import best_line
 from melodyline.trees import Trees
@@ -36,7 +37,13 @@ def find_melody(
         return notes.source
     first, second = _trees()
     clues = note_clues(notes)
-    chance = first.chance(np.nan_to_num(clues, nan=MISSING))
-    chance = carried(notes, second.chance(chances_around(notes, chance)), clues)
+    clean = np.nan_to_num(clues, nan=MISSING)
+    initial = first.chance(clean)
+    context = chances_around(notes, initial)
+    chance = second.chance(context)
+    if notes.players == 2:
+        chance = duet_chance(notes, clean, initial, context, chance)
+    else:
+        chance = carried(notes, chance, clues)
     melody = {*best_line(notes, chance), *np.flatnonzero(notes.alone).tolist()}
     return [notes.source[i] for i in sorted(melody)]

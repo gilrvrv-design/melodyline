@@ -7,12 +7,12 @@ melody. Each note is judged on its own, in four steps:
 1. Clues about it: its line, its player and the other players in the bars around it
    (melodyline.clues), from which trees give the chance that it is the melody's.
 2. The same chances read again over the phrases around (melodyline.context), from which
-   other trees give a better one.
+   other trees give a better one. With two players, additional models compare the
+   parts and estimate how closely the piece resembles short exchanges (melodyline.duets).
 3. With three players or more, the player who carries the melody in each bar
    (melodyline.carrier): their notes are made likelier, the others' less.
    In large ensembles where few notes are sure, extra trees also weigh doubled lines
-   (melodyline.orchestra), except where one part leads and looks like a band's singer
-   (melodyline.vocal).
+   (melodyline.orchestra), except for a dominant lead identified as vocal in a band.
 4. The line through the notes, one at a time, that has the most evidence for it
    (melodyline.path).
 
@@ -24,4 +24,4 @@ from melodyline.finder import find_melody
 from melodyline.midi import Note, melody_of_midi, midi_of_melody
 
 __all__ = ["Note", "find_melody", "melody_of_midi", "midi_of_melody"]
-__version__ = "1.2.2"
+__version__ = "1.3.0"

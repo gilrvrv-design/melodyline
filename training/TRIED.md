@@ -168,7 +168,7 @@ What held up instead was dropping one condition on the orchestral trees of 1.2.0
 one part leading more than two thirds of the bars): +2.2 points across the training
 movements, +0.83 on the ten set aside with none of them lower. That is 1.2.1.
 
-## Trees for two players (left out of 1.2.2)
+## Trees for two players (left out of 1.2.2, taken in 1.3.0)
 
 Offered as a 1.3.0: five more sets of trees for pieces of exactly two players, trained
 on generated short exchanges, solo and piano scores, pop and karaoke pairs, and mixed
@@ -176,6 +176,13 @@ with Duet's earlier trees by a classifier of how much a piece resembles the shor
 exchanges. On 351 two-player practice pieces they gained 0.14 points (94.78 to 94.92; 80
 up, 39 down) and on the Hub's eleven duets 0.69, both sets they were developed on. Their
 own later checks were mixed: +1.2 on 70 new arrangements, −0.9 on an earlier set of
-168, −0.2 on art songs, −1.1 on compact pieces. Half a megabyte and six models for a
-gain not shown on unseen music were left out. The band check and the speed-ups that
-came with them are in 1.2.2.
+168, −0.2 on art songs, −1.1 on compact pieces. On that evidence they were left out
+of 1.2.2.
+
+The practice sets were the wrong evidence. Put into the Duet application, 1.2.2 failed
+five of its twenty checks on short simple pieces, which no set here held; with these
+trees all twenty pass. On 225 short written pieces gathered afterwards
+([BENCHMARK.md](../BENCHMARK.md#short-simple-pieces)) the three models are level. So
+1.3.0 takes them: what they add is not a higher average but the short pieces the
+earlier trees got right, kept. Their gain on unseen two-player music is still not
+shown.

@@ -15,17 +15,64 @@ TWINKLE = [60, 60, 67, 67, 69, 69, 67, 65, 65, 64, 64, 62, 62, 60, 60, 60] * 2
 BASS = [48, 52, 53, 52, 50, 48, 47, 48] * 2
 
 
-# what the model that learned from bands and orchestras gets wrong: in a piece of a few
-# bars, a bass whose notes differ in length looks like a melody to it
-A_FEW_BARS = pytest.mark.xfail(strict=True, reason="a bass of uneven notes in a few bars")
-
-
 def notes(pitches, length=1.0, start=0.0):
     return [(start + i * length, length * 0.9, p, 80) for i, p in enumerate(pitches)]
 
 
 def pitches(players, signature=(4, 4)):
     return [players[p][i][2] for p, i in find_melody(players, signature)]
+
+
+@pytest.mark.parametrize("copies", [1, 2, 4])
+def test_low_tune_over_held_chords(copies):
+    tune = notes([55, 55, 62, 62, 64, 64, 62, 60, 60, 59, 59, 57, 57, 55] * copies)
+    chords = [(t, 1.9, p, 80) for t in range(0, len(tune), 2) for p in (43, 47, 50)]
+    assert find_melody([tune, chords]) == [(0, i) for i in range(len(tune))]
+
+
+def test_ode_to_joy_changes_player_and_octave():
+    """The second player takes one D in bar four, then the second phrase."""
+    phrase = [4, 4, 5, 7, 7, 5, 4, 2, 0, 0, 2, 4]
+    piano = [
+        (i, 0.910417, 60 + p, v)
+        for i, (p, v) in enumerate(
+            zip(phrase, [84, 78, 84, 89, 86, 80, 79, 76, 81, 76, 80, 85], strict=True)
+        )
+    ]
+    piano.extend([(12, 1.364583, 64, 83), (14, 1.770833, 62, 79)])
+    bass = [
+        (60, 68, 1.779167),
+        (57, 65, 1.820833),
+        (60, 70, 1.779167),
+        (55, 67, 1.8),
+        (60, 68, 1.860417),
+        (55, 65, 1.760417),
+        (55, 69, 1.820833),
+        (60, 71, 1.8),
+    ]
+    piano.extend((16 + 2 * i, d, p, v) for i, (p, v, d) in enumerate(bass))
+    bottles = [
+        (1, 0.8, 72, 51),
+        (3, 0.679167, 72, 54),
+        (4.5, 0.45, 72, 53),
+        (5.5, 0.45, 81, 55),
+        (7, 0.65, 79, 51),
+        (8, 0.75, 76, 54),
+        (10, 0.75, 79, 51),
+        (11, 0.739583, 72, 56),
+        (12, 0.9, 79, 58),
+        (13.5, 0.410417, 74, 74),
+        (14.5, 0.410417, 79, 52),
+        (15, 0.5, 74, 53),
+    ]
+    bottles.extend(
+        (16 + i, 0.75, 72 + p, v)
+        for i, (p, v) in enumerate(
+            zip(phrase, [81, 74, 80, 85, 82, 78, 75, 73, 80, 74, 77, 81], strict=True)
+        )
+    )
+    bottles.extend([(28, 1.120833, 74, 78), (29.5, 0.410417, 72, 74), (30, 1.55, 72, 81)])
+    assert [p % 12 for p in pitches([piano, bottles])] == phrase + [4, 2, 2] + phrase + [2, 0, 0]
 
 
 def test_a_melody_over_a_bass_is_found():
@@ -53,7 +100,6 @@ def test_music_of_one_note_at_a_time_is_all_melody():
     assert pitches([notes(odd)]) == odd
 
 
-@A_FEW_BARS
 def test_a_line_that_plays_alone_for_a_bar_is_all_melody():
     """The low player answers the melody alone, twice; in between it is a bass, and is not."""
     answer = [45, 52, 47, 50]
@@ -63,7 +109,6 @@ def test_a_line_that_plays_alone_for_a_bar_is_all_melody():
     assert pitches([low, high]) == answer + TWINKLE[:8] + answer + TWINKLE[:8]
 
 
-@A_FEW_BARS
 def test_a_bass_note_before_a_line_alone_is_no_part_of_it():
     """The low player's last note leads into the high player's bar alone."""
     high = notes(TWINKLE[:8]) + notes(TWINKLE[8:12], start=9.0)
@@ -71,13 +116,11 @@ def test_a_bass_note_before_a_line_alone_is_no_part_of_it():
     assert pitches([high, low]) == TWINKLE[:12]
 
 
-@A_FEW_BARS
 def test_a_bass_held_alone_before_the_melody_is_no_part_of_it():
     held = [(0.0, 4.0, 36, 80), *notes(BASS[:4], 2.0, 4.0)]
     assert pitches([notes(TWINKLE[:8], start=4.0), held]) == TWINKLE[:8]
 
 
-@A_FEW_BARS
 def test_two_long_notes_alone_are_a_line():
     answer = [(8.0, 2.0, 55, 80), (10.0, 2.0, 57, 80)]
     high = notes(TWINKLE[:8]) + notes(TWINKLE[8:16], start=12.0)
