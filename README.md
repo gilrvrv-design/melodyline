@@ -9,6 +9,21 @@ one line.
 
 It is small (1.4 MB) and runs on an ordinary computer. It needs only numpy and mido.
 
+## Why the melody matters
+
+A MIDI file says which notes each instrument plays, but not which of them are the song.
+Much of what people want to do with a song starts from its melody:
+
+- **Playing it.** A simple instrument, a beginner or a robot can play one line, not a
+  whole band. melodyline was made for [Duet](https://github.com/gilrvrv-design/duet), where
+  a person plays the melody on a piano and a robot answers on a xylophone of bottles.
+- **Arranging it.** A lead sheet, an easy piano version or a part for another instrument
+  is the melody with new chords under it.
+- **Finding it.** Searching by humming, or telling that two files are the same song, compares
+  melodies, not whole files.
+- **Teaching machines.** Programs that learn to write or accompany music learn from
+  melodies that someone has marked; few files come with that marking.
+
 ## Using it
 
 ```
@@ -38,7 +53,8 @@ player's notes as (start, duration, pitch, velocity), in beats, and says which a
 2. **A second look.** Other trees read those chances again over the phrases around the note.
    A note is likelier to be melody when its neighbours are.
 3. **Who carries it.** With three players or more, one of them carries the melody in each
-   bar, and it seldom changes hands (after Jiang and Dannenberg, the paper named below).
+   bar, and it seldom changes hands. This step follows Jiang and Dannenberg's paper
+   ([references](#references)).
    That player's notes become likelier and the others' less.
 4. **The best line.** Likely notes earn points and big leaps lose some. The line with the
    most points, one note at a time, is the melody.
@@ -111,6 +127,17 @@ No songs are kept in this repository, only what the model learned. The scripts i
 trained with are in
 [Duet](https://github.com/gilrvrv-design/duet/tree/main/experiments/melody), the project it
 was made for, where a person and a robot play a song together.
+
+## References
+
+- Z. Jiang and R. B. Dannenberg, "Melody Identification in Standard MIDI Files",
+  *Proceedings of the 16th Sound and Music Computing Conference* (SMC 2019).
+  [Paper](https://www.cs.cmu.edu/~rbd/papers/melody-identification-midi-smc2019.pdf),
+  [data](https://www.cs.cmu.edu/~music/data/melody-identification/). melodyline uses its
+  idea in the step "who carries it" (`melodyline/carrier.py`): one player carries the
+  melody in each bar, and a change of player costs. The paper chooses whole bars of one
+  player; melodyline still chooses note by note, and only makes the carrier's notes
+  likelier. It also learned from the paper's labelled songs.
 
 ## Working on it
 
