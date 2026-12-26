@@ -34,9 +34,9 @@ def carried(notes: Notes, chance: np.ndarray, clues: np.ndarray | None = None) -
     plays[bar, notes.player] = True
     evidence += np.where(notes.player == carrier, LIFT, -LIFT * plays[bar, carrier])
     result = 1 / (1 + np.exp(-evidence))
-    if clues is not None and notes.players >= MIN_PLAYERS:
-        if needs_orchestra(notes, chance) and not vocal_lead(notes, leaders[np.unique(bar)]):
-            return blend(notes, clues, result)
+    large = clues is not None and notes.players >= MIN_PLAYERS
+    if large and needs_orchestra(notes, chance) and not vocal_lead(notes, leaders[np.unique(bar)]):
+        return blend(notes, clues, result)
     return result
 
 
