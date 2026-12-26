@@ -23,4 +23,4 @@ from melodyline.finder import find_melody
 from melodyline.midi import Note, melody_of_midi, midi_of_melody
 
 __all__ = ["Note", "find_melody", "melody_of_midi", "midi_of_melody"]
-__version__ = "1.2.0"
+__version__ = "1.2.1"

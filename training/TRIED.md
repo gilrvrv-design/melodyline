@@ -151,3 +151,19 @@ duets they changed nothing; the one score that moved was the Ode to Joy duet the
 written around (96.7 to 97.6). Rules fitted to one song were left out. A duet change is
 better judged on real written duets the model never saw: PDMX holds 33,455 scores of two
 parts, of which a solo instrument with piano marks its own melody.
+
+## Carrier trees (left out of 1.2.1)
+
+In the 21 held-out orchestral movements, four errors in five fall in bars where the
+wrong player is taken to carry the melody. Trees were trained to name the carrier of a
+bar by comparing its players (71 clues, every 40-bar window of the 69 training
+movements). Scored by work, each work by trees that never saw it, they named the right
+player in 76% of bars against 67%, but the melody gained little: on ten symphony
+movements set aside beforehand, 0.37 points, with a range that includes zero (−0.50 to
++1.32). Outside large orchestral scores they hurt (program-made ensembles −4 to −5
+points). The melody below a higher part just after a hand-over stayed near 40% with
+every clue tried.
+
+What held up instead was dropping one condition on the orchestral trees of 1.2.0 (no
+one part leading more than two thirds of the bars): +2.2 points across the training
+movements, +0.83 on the ten set aside with none of them lower. That is 1.2.1.

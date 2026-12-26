@@ -11,7 +11,6 @@ from melodyline.notes import Notes, by_group
 from melodyline.trees import Trees
 
 MIN_PLAYERS = 12
-LEAD_SHARE = 2 / 3
 STRONG = 0.8
 STRONG_SHARE = 0.1
 DOUBLED_SHARE = 0.5
@@ -36,12 +35,9 @@ def _groups(notes: Notes) -> tuple[np.ndarray, np.ndarray]:
     return group.ravel(), count
 
 
-def needs_orchestra(notes: Notes, chance: np.ndarray, leaders: np.ndarray) -> bool:
-    """Use the extra trees only for dense scores without a clear lead.
-
-    Each occupied bar gets one vote, however many notes it contains.
-    """
-    if notes.players < MIN_PLAYERS or np.bincount(leaders).max() > LEAD_SHARE * len(leaders):
+def needs_orchestra(notes: Notes, chance: np.ndarray) -> bool:
+    """Use the extra trees only for dense scores where few notes are sure and most are doubled."""
+    if notes.players < MIN_PLAYERS:
         return False
     strong = np.unique(notes.slot[chance > STRONG])
     if len(strong) >= STRONG_SHARE * len(np.unique(notes.slot)):

@@ -25,16 +25,14 @@ def test_a_doubled_tune_changes_section_every_bar():
     assert [(t, k % 12) for t, _, k, _ in found] == [(t, k % 12) for t, k in enumerate(tune)]
 
 
-def test_orchestra_requires_doubling_and_an_uncertain_lead():
+def test_orchestra_requires_doubling_and_few_sure_notes():
     parts = [[(t, 1, 48 + 12 * (p % 2), 80) for t in range(16)] for p in range(12)]
     notes = Notes.of(parts, (4, 4))
     low = np.full(len(notes), 0.2)
-    moving = np.arange(4)
-    assert needs_orchestra(notes, low, moving)
-    assert not needs_orchestra(notes, low, np.array([1, 1, 1, 2]))
-    assert not needs_orchestra(notes, np.where(notes.player == 0, 0.9, low), moving)
+    assert needs_orchestra(notes, low)
+    assert not needs_orchestra(notes, np.where(notes.player == 0, 0.9, low))
 
     separate = [[(t, 1, 48 + p, 80) for t in range(16)] for p in range(12)]
-    assert not needs_orchestra(Notes.of(separate, (4, 4)), low, moving)
+    assert not needs_orchestra(Notes.of(separate, (4, 4)), low)
     small = Notes.of(parts[:6] + [[]] * 6, (4, 4))
-    assert not needs_orchestra(small, low[: len(small)], moving)
+    assert not needs_orchestra(small, low[: len(small)])

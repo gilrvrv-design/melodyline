@@ -34,7 +34,7 @@ def carried(notes: Notes, chance: np.ndarray, clues: np.ndarray | None = None) -
     evidence += np.where(notes.player == carrier, LIFT, -LIFT * plays[bar, carrier])
     result = 1 / (1 + np.exp(-evidence))
     if clues is not None and notes.players >= MIN_PLAYERS:
-        if needs_orchestra(notes, chance, leaders[np.unique(bar)]):
+        if needs_orchestra(notes, chance):
             return blend(notes, clues, result)
     return result
 

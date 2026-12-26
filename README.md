@@ -56,8 +56,9 @@ player's notes as (start, duration, pitch, velocity), in beats, and says which a
    bar, and it seldom changes hands. This step follows Jiang and Dannenberg's paper
    ([references](#references)).
    That player's notes become likelier and the others' less. With at least 12 active
-   parts, frequent doubling and no clear lead, additional trees look for instruments
-   playing a line together, including in different octaves. This happens automatically.
+   parts, frequent doubling and few notes that are surely melody, additional trees look
+   for instruments playing a line together, including in different octaves. This happens
+   automatically.
 4. **The best line.** Likely notes earn points and big leaps lose some. The line with the
    most points, one note at a time, is the melody.
 
@@ -77,15 +78,17 @@ versions of 51 pieces):
 | 1 | 29 | 92.71% | 91.04% |
 | 2 | 18 | 95.40% | 87.73% |
 | 3 or 4 | 23 | 93.33% | 67.69% |
-| 5 or more | 87 | 86.41% | 56.68% |
+| 5 or more | 87 | 86.51% | 56.68% |
 
-For songs with a band and singer, the model averaged 94.01% on 121 files.
+For songs with a band and singer, the model averaged 93.97% on 121 files.
 The highest note averaged 52.53%.
 
-**Orchestral scores.** On 21 movements with human melody annotations, 1.2.0 raised
-mean F1 from 76.70% to 77.92% in measures 1–40 and from 64.30% to 70.47% in
-measures 41–80. These are separate excerpts of the same movements, each scored
-with uniform velocity. Four of the 42 excerpts got worse.
+**Orchestral scores.** On 21 movements with human melody annotations, the additional
+trees raised mean F1 from 76.70% to 79.78% in measures 1–40 and from 64.30% to 71.47%
+in measures 41–80. These are separate excerpts of the same movements, each scored
+with uniform velocity. Seven of the 42 excerpts got worse. On ten symphony movements
+from another collection, never used before, 1.2.1 scored 79.62% against 78.79% for
+1.2.0.
 [Scores by movement](benchmark/orchestra.csv) · [Method](BENCHMARK.md#orchestral-excerpts)
 
 Earlier checks on the original model found a 0.6 point advantage on the music it
@@ -106,7 +109,8 @@ Which files, how the right answers were made, and what these figures cannot show
 - With one player it is close to the highest note: in most of those test pieces the top
   line of a piano part was taken as the melody, a convention and not a musician's marking.
 - **Orchestral passages remain difficult.** A strong countermelody can win over
-  the theme. Smaller ensembles and scores with a clear lead use the original carrier.
+  the theme, and a melody below a higher part just after it changes hands is found in
+  about four bars of ten. Smaller ensembles use the original carrier.
 - **A melody passed along inside a bar is followed less well** than one passed bar by
   bar: with three players or more, one player is taken to carry it for the whole bar.
 - The melody's notes keep their lengths, so two of them may overlap.

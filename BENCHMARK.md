@@ -56,9 +56,9 @@ For the well-known pieces, the scorer matches pitch classes within 0.13 quarter 
 of the reference onset. For the band songs, it compares pitch classes on a grid of eight
 positions per beat in bars where the singer sings.
 
-## Verification for 1.2.0
+## Verification for 1.2.0 and 1.2.1
 
-We scored 1.1.0 (`15946c9`) and 1.2.0 on the same 278 files in
+We scored 1.1.0 (`15946c9`), 1.2.0 (`facf4cf`) and 1.2.1 on the same 278 files in
 [versions.csv](benchmark/versions.csv). The reference melodies were rebuilt with
 [the exam scripts](training/README.md#exams) using the archived files in
 [melodyline-songs](https://github.com/gilrvrv-design/melodyline-songs/tree/b05fe67a5da957e9cdc20b485748d4397c4feb66/files).
@@ -66,15 +66,18 @@ The first exam used `pieces.known`, the second used `src.piece`, and the band so
 used the singer parts identified by `prepb.one`. The table shows mean file F1,
 rounded only after averaging.
 
-| Group | Files | 1.1.0 | 1.2.0 | Highest note |
-|---|---:|---:|---:|---:|
-| 1 player | 29 | 92.71% | 92.71% | 91.04% |
-| 2 players | 18 | 95.40% | 95.40% | 87.73% |
-| 3 or 4 players | 23 | 93.33% | 93.33% | 67.69% |
-| 5 or more players | 87 | 86.22% | 86.41% | 56.68% |
-| Band songs | 121 | 94.01% | 94.01% | 52.53% |
+| Group | Files | 1.1.0 | 1.2.0 | 1.2.1 | Highest note |
+|---|---:|---:|---:|---:|---:|
+| 1 player | 29 | 92.71% | 92.71% | 92.71% | 91.04% |
+| 2 players | 18 | 95.40% | 95.40% | 95.40% | 87.73% |
+| 3 or 4 players | 23 | 93.33% | 93.33% | 93.33% | 67.69% |
+| 5 or more players | 87 | 86.22% | 86.41% | 86.51% | 56.68% |
+| Band songs | 121 | 94.01% | 94.01% | 93.97% | 52.53% |
 
-In 1.2.0, three files improved, one declined and 274 kept the same score. The
+In 1.2.0, three files improved, one declined and 274 kept the same score. From
+1.2.0 to 1.2.1, one file improved (an 18-part "In the Hall of the Mountain King",
+66.6% to 75.8%), one band song of 15 parts declined (99.6% to 94.6%) and 276 kept
+the same score. `versions.csv` holds the 1.2.1 scores. The
 generated 12-part example is a separate development test.
 
 In the group of 87, the first trees alone scored 76.52%. The second pass brought
@@ -82,11 +85,12 @@ that to 83.87%, and adding the original carrier raised it to 86.22%. The carrier
 helped 36 files, hurt 10 and left 41 scores unchanged. We kept it and added a
 separate set of trees for pieces where the likely lead changes often.
 
-The extra trees run when at least 12 parts play, no one part leads more than
-two thirds of the occupied bars, at least half the notes share an onset and pitch
-class with another note, and fewer than 10% of onset slots have a second-pass
-probability above 0.8. Their log odds get 75% of the weight and the original
-carrier's result gets 25%. Six of the 278 files met these criteria.
+The extra trees run when at least 12 parts play, at least half the notes share an
+onset and pitch class with another note, and fewer than 10% of onset slots have a
+second-pass probability above 0.8. Their log odds get 75% of the weight and the
+original carrier's result gets 25%. Eight of the 278 files meet these criteria.
+Until 1.2.1 there was a fourth condition, that no one part leads more than two
+thirds of the occupied bars; six files met all four.
 
 ## What the scores can and cannot show
 
@@ -97,7 +101,8 @@ carrier's result gets 25%. Six of the 278 files met these criteria.
 - **The sets were used more than once.** The first set and the band songs were scored four
   times and the second set three times while the model was chosen. The same files were used
   to refine when the orchestral trees run. A broader rule
-  hurt band songs. The final figures may therefore be optimistic.
+  hurt band songs. All three sets were scored once more for 1.2.1, after its rule was
+  fixed. The final figures may therefore be optimistic.
 - **They are not a sample of all music.** The pieces are short, tonal and well known; long
   orchestral movements are few.
 - **The files are stored separately.** Use the archive above with the
@@ -110,10 +115,13 @@ Orchestra](https://github.com/MarkGotham/Hauptstimme/tree/8f67785). The 21 movem
 were excluded from fitting the additional trees by work. Each window is passed to
 `find_melody` on its own. The two rows cover the same movements.
 
-| Measures | Movements | 1.1.0 | 1.2.0 | Improved | Unchanged | Declined |
-|---|---:|---:|---:|---:|---:|---:|
-| 1–40 | 21 | 76.70% | 77.92% | 4 | 14 | 3 |
-| 41–80 | 21 | 64.30% | 70.47% | 8 | 12 | 1 |
+| Measures | Movements | 1.1.0 | 1.2.0 | 1.2.1 | Improved | Unchanged | Declined |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 1–40 | 21 | 76.70% | 77.92% | 79.78% | 8 | 8 | 5 |
+| 41–80 | 21 | 64.30% | 70.47% | 71.47% | 12 | 7 | 2 |
+
+The last three columns compare 1.2.1 with 1.1.0. Against 1.2.0, 1.2.1 improved
+eight excerpts, left 31 unchanged and lowered three.
 
 Each movement has equal weight. Each excerpt uses pitch class at a rounded onset
 on a grid of 24 positions per normalized beat. Multiple instruments doubling the
@@ -124,8 +132,27 @@ See [all 42 scores](benchmark/orchestra.csv) and [reproduction steps](training/R
 
 The opening scores were inspected during development. The later excerpts were
 scored after the selection rule was fixed. They offer a check on different passages
-in familiar works. These results cannot establish performance on whole movements
-or on other orchestras.
+in familiar works. By 1.2.1 these 21 movements had been examined many times, in an
+analysis of where the errors come from, so its change was chosen on the 69 training
+movements alone (measures 41–80: 69.05% to 71.16%) and then confirmed on other music.
+
+### A second collection
+
+The [MCTL Symphony Dataset](https://github.com/kyuchia/mctl-symphony-dataset) marks
+each instrument's role over time in whole symphonies. Ten movements were set aside
+before 1.2.1's change was tried and scored once: Mozart's Symphony No. 41 (four),
+Dvořák's No. 9 (four) and Tchaikovsky's No. 6 (the second and fourth). Every window
+of 40 measures is scored as above, a note counting as melody where its instrument's
+role contains "mel".
+
+| Movements | 1.2.0 | 1.2.1 | Improved | Unchanged | Declined |
+|---:|---:|---:|---:|---:|---:|
+| 10 | 78.79% | 79.62% | 6 | 4 | 0 |
+
+The mean gain is 0.83 points (95% range by resampling movements: 0.23 to 1.59).
+Several instruments are often marked at once, which lowers recall for every version.
+Whether the first trees met these symphonies in another form during training was not
+checked. The reader written for this collection is not in the repository. These results cannot establish performance on other orchestras.
 
 ## Earlier checks
 
