@@ -123,10 +123,10 @@ About 16,000 songs in 18,500 versions:
 Much of the music for several players was made by a program from music for one or two:
 the melody given to one player or passed between them. Real versions count for more.
 
-No songs are kept in this repository, only what the model learned. The scripts it was
-trained with are in
-[Duet](https://github.com/gilrvrv-design/duet/tree/main/experiments/melody), the project it
-was made for, where a person and a robot play a song together.
+No songs are kept in this repository, only what the model learned. The scripts that
+gathered the songs, taught the model and measured it are in [training/](training/README.md).
+melodyline was made for [Duet](https://github.com/gilrvrv-design/duet), where a person and
+a robot play a song together.
 
 ## References
 
@@ -146,6 +146,11 @@ pip install -e ".[dev]"
 pytest
 ruff check . && ruff format --check .
 ```
+
+To make the model better: [training/README.md](training/README.md) is the whole recipe,
+from the songs to the trees, with the practice sets and the exams;
+[training/TRIED.md](training/TRIED.md) says what was tried and did not work, and what is
+still weak; [BENCHMARK.md](BENCHMARK.md) says how it is measured.
 
 ## Licence
 

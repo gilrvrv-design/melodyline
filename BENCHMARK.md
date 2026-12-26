@@ -64,8 +64,9 @@ note at every moment.
   them, but the choice among candidate models did, so the figures are a little kind.
 - **They are not a sample of all music.** The pieces are short, tonal and well known; long
   orchestral movements are few.
-- **Not reproducible from this repository alone.** The list of files is here; the scripts
-  that fetched, matched and scored them are not yet published.
+- **To score them again the files have to be fetched again.** The scripts that fetched,
+  matched and scored them are in [training/exams/](training/README.md#exams), and the list
+  of files is here; the files are not, and what the web gives may have changed.
 
 ## Other checks
 
