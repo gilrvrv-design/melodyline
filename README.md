@@ -14,8 +14,8 @@ It is small (1.4 MB) and runs on an ordinary computer. It needs only numpy and m
 A MIDI file says which notes each instrument plays, but not which of them are the song.
 Much of what people want to do with a song starts from its melody:
 
-- **Playing it.** A simple instrument, a beginner or a robot can play one line, not a
-  whole band. melodyline was made for [Duet](https://github.com/gilrvrv-design/duet), where
+- **Playing it.** A simple instrument such as a music box, a beginner or a robot can play
+  one line, not a whole band. melodyline was made for [Duet](https://github.com/gilrvrv-design/duet), where
   a person plays the melody on a piano and a robot answers on a xylophone of bottles.
 - **Arranging it.** A lead sheet, an easy piano version or a part for another instrument
   is the melody with new chords under it.
