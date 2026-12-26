@@ -39,8 +39,11 @@ class Trees:
     def _sum(self, clues: np.ndarray) -> np.ndarray:
         row = np.arange(len(clues))[:, None]
         node = np.broadcast_to(self.roots, (len(clues), len(self.roots)))
+        has_missing = np.isnan(clues).any()
         for _ in range(self.depth):
             asked = clues[row, self.clue[node]]
-            left = np.where(np.isnan(asked), self.missing_left[node], asked <= self.limit[node])
+            left = asked <= self.limit[node]
+            if has_missing:
+                left = np.where(np.isnan(asked), self.missing_left[node], left)
             node = np.where(left, self.left[node], self.right[node])
         return self.start + self.value[node].sum(axis=1)

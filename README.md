@@ -57,8 +57,9 @@ player's notes as (start, duration, pitch, velocity), in beats, and says which a
    ([references](#references)).
    That player's notes become likelier and the others' less. With at least 12 active
    parts, frequent doubling and few notes that are surely melody, additional trees look
-   for instruments playing a line together, including in different octaves. This happens
-   automatically.
+   for instruments playing a line together, including in different octaves. Where one
+   part leads throughout and both it and the arrangement look like a band with a singer,
+   the regular carrier is kept. This happens automatically.
 4. **The best line.** Likely notes earn points and big leaps lose some. The line with the
    most points, one note at a time, is the melody.
 
@@ -80,7 +81,7 @@ versions of 51 pieces):
 | 3 or 4 | 23 | 93.33% | 67.69% |
 | 5 or more | 87 | 86.51% | 56.68% |
 
-For songs with a band and singer, the model averaged 93.97% on 121 files.
+For songs with a band and singer, the model averaged 94.01% on 121 files.
 The highest note averaged 52.53%.
 
 **Orchestral scores.** On 21 movements with human melody annotations, the additional
@@ -88,7 +89,7 @@ trees raised mean F1 from 76.70% to 79.78% in measures 1–40 and from 64.30% to
 in measures 41–80. These are separate excerpts of the same movements, each scored
 with uniform velocity. Seven of the 42 excerpts got worse. On ten symphony movements
 from another collection, never used before, 1.2.1 scored 79.62% against 78.79% for
-1.2.0.
+1.2.0; 1.2.2 gives the same answers there.
 [Scores by movement](benchmark/orchestra.csv) · [Method](BENCHMARK.md#orchestral-excerpts)
 
 Earlier checks on the original model found a 0.6 point advantage on the music it

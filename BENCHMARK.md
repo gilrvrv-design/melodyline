@@ -56,7 +56,7 @@ For the well-known pieces, the scorer matches pitch classes within 0.13 quarter 
 of the reference onset. For the band songs, it compares pitch classes on a grid of eight
 positions per beat in bars where the singer sings.
 
-## Verification for 1.2.0 and 1.2.1
+## Verification for 1.2.0 to 1.2.2
 
 We scored 1.1.0 (`15946c9`), 1.2.0 (`facf4cf`) and 1.2.1 on the same 278 files in
 [versions.csv](benchmark/versions.csv). The reference melodies were rebuilt with
@@ -66,18 +66,29 @@ The first exam used `pieces.known`, the second used `src.piece`, and the band so
 used the singer parts identified by `prepb.one`. The table shows mean file F1,
 rounded only after averaging.
 
-| Group | Files | 1.1.0 | 1.2.0 | 1.2.1 | Highest note |
-|---|---:|---:|---:|---:|---:|
-| 1 player | 29 | 92.71% | 92.71% | 92.71% | 91.04% |
-| 2 players | 18 | 95.40% | 95.40% | 95.40% | 87.73% |
-| 3 or 4 players | 23 | 93.33% | 93.33% | 93.33% | 67.69% |
-| 5 or more players | 87 | 86.22% | 86.41% | 86.51% | 56.68% |
-| Band songs | 121 | 94.01% | 94.01% | 93.97% | 52.53% |
+| Group | Files | 1.1.0 | 1.2.0 | 1.2.1 | 1.2.2 | Highest note |
+|---|---:|---:|---:|---:|---:|---:|
+| 1 player | 29 | 92.71% | 92.71% | 92.71% | 92.71% | 91.04% |
+| 2 players | 18 | 95.40% | 95.40% | 95.40% | 95.40% | 87.73% |
+| 3 or 4 players | 23 | 93.33% | 93.33% | 93.33% | 93.33% | 67.69% |
+| 5 or more players | 87 | 86.22% | 86.41% | 86.51% | 86.51% | 56.68% |
+| Band songs | 121 | 94.01% | 94.01% | 93.97% | 94.01% | 52.53% |
 
 In 1.2.0, three files improved, one declined and 274 kept the same score. From
 1.2.0 to 1.2.1, one file improved (an 18-part "In the Hall of the Mountain King",
 66.6% to 75.8%), one band song of 15 parts declined (99.6% to 94.6%) and 276 kept
-the same score. `versions.csv` holds the 1.2.1 scores. The
+the same score.
+
+1.2.2 keeps the regular carrier where one part leads more than two thirds of the
+occupied bars and two small classifiers both take the piece for a band with a singer:
+one reads the arrangement, the other the leading line. They were added after that
+band song declined, so its return to 99.6% is no evidence by itself. They learned from
+69 orchestral training excerpts and 478 karaoke songs (the line classifier from 946
+orchestral and 585 sung parts), none of them benchmark files; scored by work and by
+song, they recognised 68 of 69 orchestral arrangements and 470 of 478 bands. From
+1.2.1 to 1.2.2 that one band song is the only change among the 278 files, the 42
+orchestral excerpts, the ten symphony movements below and 644 practice pieces.
+`versions.csv` holds the 1.2.2 scores. The
 generated 12-part example is a separate development test.
 
 In the group of 87, the first trees alone scored 76.52%. The second pass brought
@@ -88,7 +99,8 @@ separate set of trees for pieces where the likely lead changes often.
 The extra trees run when at least 12 parts play, at least half the notes share an
 onset and pitch class with another note, and fewer than 10% of onset slots have a
 second-pass probability above 0.8. Their log odds get 75% of the weight and the
-original carrier's result gets 25%. Eight of the 278 files meet these criteria.
+original carrier's result gets 25%. Eight of the 278 files meet these criteria; in
+1.2.2 one of them, a band song, is kept on the regular carrier.
 Until 1.2.1 there was a fourth condition, that no one part leads more than two
 thirds of the occupied bars; six files met all four.
 

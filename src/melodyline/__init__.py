@@ -11,7 +11,8 @@ melody. Each note is judged on its own, in four steps:
 3. With three players or more, the player who carries the melody in each bar
    (melodyline.carrier): their notes are made likelier, the others' less.
    In large ensembles where few notes are sure, extra trees also weigh doubled lines
-   (melodyline.orchestra).
+   (melodyline.orchestra), except where one part leads and looks like a band's singer
+   (melodyline.vocal).
 4. The line through the notes, one at a time, that has the most evidence for it
    (melodyline.path).
 
@@ -23,4 +24,4 @@ from melodyline.finder import find_melody
 from melodyline.midi import Note, melody_of_midi, midi_of_melody
 
 __all__ = ["Note", "find_melody", "melody_of_midi", "midi_of_melody"]
-__version__ = "1.2.1"
+__version__ = "1.2.2"

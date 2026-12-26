@@ -10,6 +10,7 @@ import numpy as np
 
 from melodyline.notes import Notes
 from melodyline.orchestra import MIN_PLAYERS, blend, needs_orchestra
+from melodyline.vocal import vocal_lead
 
 PLAYERS = 3  # with fewer the melody is as often inside one player's part as passed along
 SILENT = -4.0  # the evidence for a player in a bar without a note of theirs
@@ -34,7 +35,7 @@ def carried(notes: Notes, chance: np.ndarray, clues: np.ndarray | None = None) -
     evidence += np.where(notes.player == carrier, LIFT, -LIFT * plays[bar, carrier])
     result = 1 / (1 + np.exp(-evidence))
     if clues is not None and notes.players >= MIN_PLAYERS:
-        if needs_orchestra(notes, chance):
+        if needs_orchestra(notes, chance) and not vocal_lead(notes, leaders[np.unique(bar)]):
             return blend(notes, clues, result)
     return result
 
