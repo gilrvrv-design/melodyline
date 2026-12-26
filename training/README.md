@@ -238,3 +238,46 @@ were written with: `keep_trees.py` gives the trees in the repository byte for by
 the scores and the file they gave before; the builders, the trainers, `final.py` and
 `label.py` were only imported. Fetching, building, learning and the exams were not run
 again.
+
+## Orchestral trees in 1.2.0
+
+The additional trees in `src/melodyline/orchestra.npz` use a separate recipe.
+They were built with Python 3.12, NumPy 2.3.5, scikit-learn 1.8.0 and lxml 6.1.1.
+Only the build and scoring script needs lxml. Only training needs scikit-learn.
+
+The data come from Mark Gotham and contributors' [Hauptstimme and OpenScore
+Orchestra](https://github.com/MarkGotham/Hauptstimme/tree/8f67785), archived under
+`files/more/H` in [melodyline-songs](https://github.com/gilrvrv-design/melodyline-songs/tree/b05fe67a5da957e9cdc20b485748d4397c4feb66/files/more/H).
+The scores are CC0. The project credits the Beethoven X team, Nicolai Böhlefeld and
+other annotators for the CC BY-SA annotations. No scores or annotations are bundled.
+
+From the repository root with the songs checkout beside it, run the following.
+
+```sh
+export MELODYLINE_WORK="$PWD/../melodyline-songs/files"
+export PYTHONPATH="$PWD/src"
+export OMP_NUM_THREADS=3
+scores="$MELODYLINE_WORK/more/H"
+python training/fit/orchestra.py "$scores" --train rebuilt.npz
+python training/fit/orchestra.py "$scores" > openings.csv
+python training/fit/orchestra.py "$scores" --later > later.csv
+```
+
+Training writes to the path supplied. Evaluation always uses the installed source
+selected by `PYTHONPATH`. For comparison, point that variable at the `src` folder of a
+1.1.0 checkout and run the last two commands with different output names.
+
+The script reads a score and its matching `_melody.mxl` for each movement. It uses
+the same split by work as `data/build3.py`. The first 40 measures of 69 training
+movements yielded 102,361 notes. A note is positive if it shares the annotated onset
+and pitch class, including each instrument doubling that note. The model sees raw
+note clues with NaNs for missing values, plus 41 clues about simultaneous notes,
+octave doubling and each part's activity within half a bar and two bars on either
+side. The first and second trees in `trees.npz` are unchanged.
+
+For each window the script requires five active parts, 20 annotated onsets and at
+least 90% of the reference notes present at the right pitch and time in the score.
+It keeps the highest reference pitch at a shared onset. It reads concert pitch,
+combines ties within a window, skips grace notes, sets all velocities to 80 and uses
+the opening meter. It is a reader for these scores, with no general MusicXML API.
+See [the benchmark](../BENCHMARK.md) for the scoring rule and limitations.

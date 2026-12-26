@@ -9,6 +9,7 @@ from __future__ import annotations
 import numpy as np
 
 from melodyline.notes import Notes
+from melodyline.orchestra import MIN_PLAYERS, blend, needs_orchestra
 
 PLAYERS = 3  # with fewer the melody is as often inside one player's part as passed along
 SILENT = -4.0  # the evidence for a player in a bar without a note of theirs
@@ -16,20 +17,26 @@ CHANGE = 3.0  # what it costs the melody to change hands, as evidence
 LIFT = 1.5  # the evidence added to the carrier's notes and taken from the others'
 
 
-def carried(notes: Notes, chance: np.ndarray) -> np.ndarray:
+def carried(notes: Notes, chance: np.ndarray, clues: np.ndarray | None = None) -> np.ndarray:
     """``chance``, each note's of being the melody's, raised for the notes of the player who
     carries the melody in their bar and lowered for the others'; where the carrier is
-    silent for a bar, the others' are as they were. With fewer than PLAYERS all is."""
+    silent for a bar, the others' are as they were. With fewer than PLAYERS all is.
+    If raw clues are available, large ensembles can also draw on doubled parts."""
     if notes.players < PLAYERS:
         return chance
     chance = np.clip(chance, 1e-3, 1 - 1e-3)
     evidence = np.log(chance / (1 - chance))
     bar = notes.bar_of(notes.bar)
-    carrier = _carriers(_by_bar(evidence, bar, notes.player, notes.players))[bar]
+    leaders = _carriers(_by_bar(evidence, bar, notes.player, notes.players))
+    carrier = leaders[bar]
     plays = np.zeros((bar.max() + 1, notes.players), bool)
     plays[bar, notes.player] = True
     evidence += np.where(notes.player == carrier, LIFT, -LIFT * plays[bar, carrier])
-    return 1 / (1 + np.exp(-evidence))
+    result = 1 / (1 + np.exp(-evidence))
+    if clues is not None and notes.players >= MIN_PLAYERS:
+        if needs_orchestra(notes, chance, leaders[np.unique(bar)]):
+            return blend(notes, clues, result)
+    return result
 
 
 def _by_bar(evidence: np.ndarray, bar: np.ndarray, player: np.ndarray, players: int) -> np.ndarray:

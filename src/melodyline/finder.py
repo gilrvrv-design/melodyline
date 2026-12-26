@@ -35,7 +35,8 @@ def find_melody(
     if notes.alone.all():
         return notes.source
     first, second = _trees()
-    chance = first.chance(np.nan_to_num(note_clues(notes), nan=MISSING))
-    chance = carried(notes, second.chance(chances_around(notes, chance)))
+    clues = note_clues(notes)
+    chance = first.chance(np.nan_to_num(clues, nan=MISSING))
+    chance = carried(notes, second.chance(chances_around(notes, chance)), clues)
     melody = {*best_line(notes, chance), *np.flatnonzero(notes.alone).tolist()}
     return [notes.source[i] for i in sorted(melody)]

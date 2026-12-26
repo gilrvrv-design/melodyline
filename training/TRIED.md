@@ -141,3 +141,13 @@ picking between the two runs never beats the plain run.
   orchestra, whatever the round.
 - **One player.** The answer there is mostly the top line, and the model is close to the
   highest note: 89.6 against 91.7 on the second exam.
+
+## Two rules for duets (left out of 1.2.0)
+
+Offered with the orchestral trees: before the second pass, raise the chances of a single
+line moving above block chords, and of an accented note inside the other player's rest.
+On 262 practice duets (duos and pairs, melody passed or not) and ten of the Hub's eleven
+duets they changed nothing; the one score that moved was the Ode to Joy duet they were
+written around (96.7 to 97.6). Rules fitted to one song were left out. A duet change is
+better judged on real written duets the model never saw: PDMX holds 33,455 scores of two
+parts, of which a solo instrument with piano marks its own melody.

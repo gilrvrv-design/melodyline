@@ -7,7 +7,7 @@ instrument to another, sometimes in the middle of a bar, and the highest note is
 part of it. melodyline judges every note by itself and then joins the likeliest ones into
 one line.
 
-It is small (1.4 MB) and runs on an ordinary computer. It needs only numpy and mido.
+It is small (1.5 MB) and runs on an ordinary computer. It needs only numpy and mido.
 
 ## Why the melody matters
 
@@ -55,7 +55,9 @@ player's notes as (start, duration, pitch, velocity), in beats, and says which a
 3. **Who carries it.** With three players or more, one of them carries the melody in each
    bar, and it seldom changes hands. This step follows Jiang and Dannenberg's paper
    ([references](#references)).
-   That player's notes become likelier and the others' less.
+   That player's notes become likelier and the others' less. With at least 12 active
+   parts, frequent doubling and no clear lead, additional trees look for instruments
+   playing a line together, including in different octaves. This happens automatically.
 4. **The best line.** Likely notes earn points and big leaps lose some. The line with the
    most points, one note at a time, is the melody.
 
@@ -63,26 +65,32 @@ Where one player plays a single line alone for a bar or more, all of it counts a
 
 ## How well it does
 
-Measured on songs the model never learned from, in versions gathered from the web after it
-was trained. "Highest note" is the simple method of always taking the top note. The score is
-F1, which counts both missed and extra notes.
+These MIDI files were gathered for earlier releases and reused to test changes.
+"Highest note" is the simple method of always taking the top note. The score is
+the mean F1 across files. Each score counts missed and extra notes.
 
 Well-known pieces whose melody is known, in every version found (two separate sets, 157
 versions of 51 pieces):
 
 | Players in the file | Versions | melodyline | Highest note |
 |---|---|---|---|
-| 1 | 29 | 93% | 91% |
-| 2 | 18 | 95% | 88% |
-| 3 or 4 | 23 | 93% | 68% |
-| 5 or more | 87 | 86% | 57% |
+| 1 | 29 | 92.71% | 91.04% |
+| 2 | 18 | 95.40% | 87.73% |
+| 3 or 4 | 23 | 93.33% | 67.69% |
+| 5 or more | 87 | 86.41% | 56.68% |
 
-Songs for a band with a singer, 121 songs: 94%, against 53% for the highest note.
+For songs with a band and singer, the model averaged 94.01% on 121 files.
+The highest note averaged 52.53%.
 
-It was also checked for learning its songs by heart: on music it learned from it scores
-0.6 points more, on average, than on unseen music of the same kind. Transposing a piece,
-shuffling its players or making every note equally loud changes few of its answers (1% to
-8% of the melody's notes).
+**Orchestral scores.** On 21 movements with human melody annotations, 1.2.0 raised
+mean F1 from 76.70% to 77.92% in measures 1–40 and from 64.30% to 70.47% in
+measures 41–80. These are separate excerpts of the same movements, each scored
+with uniform velocity. Four of the 42 excerpts got worse.
+[Scores by movement](benchmark/orchestra.csv) · [Method](BENCHMARK.md#orchestral-excerpts)
+
+Earlier checks on the original model found a 0.6 point advantage on the music it
+learned from. Transposing a piece, shuffling its players or making every note equally
+loud changed 1% to 8% of its answers. These checks predate the orchestral trees.
 
 Which files, how the right answers were made, and what these figures cannot show:
 [BENCHMARK.md](BENCHMARK.md).
@@ -93,10 +101,12 @@ Which files, how the right answers were made, and what these figures cannot show
   piece of two to five bars, it may be taken for the melody. Four tests marked as expected
   failures show it.
 
-- **Orchestral pieces are the hardest.** With five or more players and no singer it finds
-  about 86% of the melody, and some pieces far less.
+- **The five-or-more group mixes different kinds of music.** Track counts alone
+  do not identify orchestras.
 - With one player it is close to the highest note: in most of those test pieces the top
   line of a piano part was taken as the melody, a convention and not a musician's marking.
+- **Orchestral passages remain difficult.** A strong countermelody can win over
+  the theme. Smaller ensembles and scores with a clear lead use the original carrier.
 - **A melody passed along inside a bar is followed less well** than one passed bar by
   bar: with three players or more, one player is taken to carry it for the whole bar.
 - The melody's notes keep their lengths, so two of them may overlap.
@@ -105,7 +115,7 @@ Which files, how the right answers were made, and what these figures cannot show
 
 ## What it learned from
 
-About 16,000 songs in 18,500 versions:
+The two original stages learned from about 16,000 songs in 18,500 versions.
 
 - [CMU's melody data set](https://www.cs.cmu.edu/~music/data/melody-identification/) of pop
   songs (Z. Jiang and R. B. Dannenberg, SMC 2019; labels CC BY 4.0)
@@ -122,6 +132,10 @@ About 16,000 songs in 18,500 versions:
 
 Much of the music for several players was made by a program from music for one or two:
 the melody given to one player or passed between them. Real versions count for more.
+
+The additional trees learned from the first 40 measures of 69 scores in
+[Hauptstimme and OpenScore Orchestra](https://github.com/MarkGotham/Hauptstimme/tree/8f67785).
+The [training notes](training/README.md#orchestral-trees-in-120) describe the split and credits.
 
 No songs are kept in this repository, only what the model learned. The scripts that
 gathered the songs, taught the model and measured it are in [training/](training/README.md).
