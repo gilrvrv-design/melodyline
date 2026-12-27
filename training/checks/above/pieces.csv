@@ -1,0 +1,43 @@
+tune,title,pdmx_file,players,group,top,doubled,melody_part,followed_part,f1_130,f1_highest_note,f1_130_first_measure
+abide,Abide With Me,./data/8/23/QmQhYCH9XZFVgrAMUsKo4Y7NPkGoaFzpFEbavSy7SfNs1u.json,5,a part above,0.53,0.79,Soprano,Soprano,99.3,40.6,99.3
+allthrough,All through the night,./data/2/12/QmcBFX8qEY3xd63KiFZTixbFEa1sRp3gUCYoTumBUqGLsz.json,5,a part above,0.51,0.33,Solo,Solo,98.5,68.2,98.5
+alohaoe,Aloha Oe,./data/4/51/QmeWLjiSHn2PLYyUUpCjCfq7vthTQ675LwARg1ZiMXxbDR.json,5,a part above,0.0,1.0,Flute,Flute 2,96.0,75.9,0.0
+canonround,Dona Nobis Pacem,./data/12/51/QmUWNLirJneE75KZ9e5vkL8b48J4CARQJ6KwEbuceFzKEX.json,5,a part above,0.61,0.61,Solista,Solista,82.1,56.7,77.6
+canonround,Dona nobis pace - Dat du meenLeevsten büst,./data/4/25/QmeiEffSpNtvGsvEp56keNC5shZTFppM6yrAWa7s6VGD9h.json,11,a part above,0.3,0.6,Flöte,Flöte,44.7,47.7,32.5
+chorale,Lobe_Den_Herren,./data/1/2/Qmb39swodCQ6eVu9aVovKzVftpnuoGbsEKGePqcToL6ay5.json,4,a part above,0.66,0.34,Organ,B♭ Trumpet,17.1,48.5,0.0
+churchone,S. S. Wesley: The Church's One Foundation (Aurelia),./data/17/45/QmZTdjfNpU92JsBVRBdzQ6LgbkgAv8hG4j679edUmX9DQa.json,10,a part above,0.6,0.72,Soprano,Flute,100.0,100.0,75.0
+g:chester,Chester - William Billings,./data/13/40/QmVrbjacujzw3WPALiaGX8FLS7dm4NfwshUYECPGFyhmiS.json,4,a part above,0.0,0.33,Tenor (melody),Soprano,12.9,29.4,0.0
+g:gang plank galleon,Gang Plank Galleon,./data/14/20/QmWFJTrB2MuUoFVG9yEj5sJJxey7xkxoZDX8JB9z5uZfPL.json,4,a part above,0.61,0.54,Violín,Violín,47.5,60.5,13.6
+gaudete,Gaudete,./data/8/55/QmQYrnGAfU89A2vpkCH5CeLCbEU5MvfPjCmmpurTARv1mA.json,5,a part above,0.12,0.38,Tenor,Altový saxofon,9.5,11.4,0.0
+itiswell,It Is Well With My Soul SATB,./data/10/8/QmS9FQpRdgYuCsuNXSGyQhG5qwzJvbRyFAsDdu6dFfqhVx.json,5,a part above,0.0,1.0,Tenor,Tenor,100.0,92.5,100.0
+onward,Onward Christians Soldiers,./data/14/19/QmWfSdNh9RwpJnAfgiHPDjqAf6Ho9LvGgd6dsAk17EH9gG.json,4,a part above,0.0,1.0,Piano,Choir,60.6,67.6,0.0
+skye,Skye Boat Song,./data/14/44/QmWtmQLGBAQqSDTymHnrK9iFVTc8LAUXo6oYtbamU9r7ns.json,4,a part above,0.51,0.35,Soprano,Soprano,60.2,63.9,54.1
+tumbalalaika,Tumbalalaika (A Cappella),./data/3/54/Qmdy2TRf52MZF81F3X4h5AujLCr3qmSpemVCxD6RNeJdDi.json,5,a part above,0.62,0.34,Soprano,Soprano,76.1,60.1,72.7
+bleak,In the Bleak Midwinter,./data/2/32/QmcMETYvGWL3WxdtxyKEXTu4p47Xc1qHfQ29dNf23QAB4w.json,5,doubled,1.0,1.0,Sopran,Sopran,98.8,74.3,98.8
+comeye,137 Come Ye Thankful People Come,./data/5/0/Qmf1yHRuu5KVhhhEeSQ9uzKUFVfjRep9uS2cre3qbSr2YQ.json,7,doubled,1.0,1.0,B♭ Trumpet,B♭ Trumpet,100.0,94.1,100.0
+hardtimes,Hard Times Come Again No More,./data/7/37/QmPPnMTQrLWP7KHwE2qRkBXs1mbDrcr4jq79JceiJ3PVFz.json,10,doubled,0.84,0.99,Piano,Tenor,2.8,2.6,0.0
+hardtimes,Hard times come again no more,./data/12/44/QmUtu3ySwtgcNvfSRh9iEa2zfBP9Vpb2gKxxAfNaZccPkr.json,6,doubled,0.87,0.54,Voice,Voice,98.6,79.8,98.6
+hardtimes,Stephen Foster - Hard Times Come Again No More,./data/13/9/QmVahGbYGKHtUqsfDzzZ6or5uaiUoqYa8d7NxmupMtLMGY.json,6,doubled,0.89,0.56,Voice,Voice,98.4,80.2,98.4
+nearer,Nearermygod prelude,./data/14/18/QmWEhAowHhA3BgYvE556g9EGS3zkXmpPtCbkFWSi1XB6z6.json,4,doubled,1.0,0.76,B Trompete 1,B Trompete 2,84.9,91.3,4.7
+nkosi,Nkosi Sikelel' iAfrika,./data/9/37/QmRPb5SbvAGLy2Ryc7ZR56ChHafBvzPG9JaZdSrERhtAWM.json,5,doubled,1.0,1.0,Violin,Violin,98.2,89.3,98.2
+shafto,Bobby Shaftoe - William Whittaker,./data/16/19/QmYfGUSCxttnnoGEem8h1VF2D2XGJrFAk1rYyUuYudumF7.json,5,doubled,0.83,0.95,Piano (for practice only),Soprano,72.4,83.6,57.5
+simplegifts,Quick Simple Gifts brass ensemble,./data/17/16/QmZDVKx1rMoDEyYKUBKR3dFfcsRjtc2v5r2tx8PGRfy5VJ.json,4,doubled,0.91,0.59,B♭ Trumpet,B♭ Trumpet,96.7,90.9,92.5
+swinglow,Swing low sweet chariot,./data/0/44/QmatYXs7fvrDgEgyibgXPFHQ1DajAxN8FmQrm6VzPsDfFr.json,4,doubled,0.84,1.0,trumpet,trumpet,97.8,83.4,97.8
+abide,Abide with ME,./data/1/48/Qmbvn3A8eawHNxCoKtqV67g1ZjgsbAeUaLMtzQ6cLeB1Wi.json,4,mixed,1.0,0.31,Violin I,Violin I,100.0,94.6,100.0
+alohaoe,Aloha Oe Hawaian,./data/17/4/QmZ5j9oh23pBPqTMvwYkpS8PzHkxARizYeBddQ8NTMA1CA.json,5,mixed,0.85,0.41,Violin,Violin,97.6,69.6,97.6
+bleak,In the Bleak Midwinter,./data/1/49/QmbVd8RFBiM9WEf4xoaKdUvC39qMyzXieZHsyUW51DBCZM.json,4,mixed,1.0,0.31,Soprano,Soprano,95.5,94.4,95.5
+bleak,In the Bleak Midwinter,./data/4/24/QmeHkMXfXbBL29dFkMLvDXim7cf3U6yZhErT7xAJthqmGw.json,4,mixed,0.78,0.35,高音直笛,高音直笛,94.7,73.7,94.4
+dix,As With Gladness Men of Old - Dix adapted by William Henry Monk from the original Treuer Heiland Wir Sind Heir by Conrad Kocher Stimmen aus dem Reiche Gottes 1838.,./data/12/24/QmUHCkjKpU1AKZj6D9Sq9USxAL845SabadAgUXjRWty1Gz.json,4,mixed,1.0,0.48,Soprano,Soprano,100.0,97.7,100.0
+easter,Christ the Lord is Risen Today,./data/4/13/QmeczxJfcWkAMtBtSemvaScc9Z8yyyiAZ7RQkswLr6nr7k.json,4,mixed,1.0,0.32,BaccidentalFlat Trumpet,BaccidentalFlat Trumpet,99.3,92.0,99.3
+itiswell,It Is Well With My Soul,./data/3/42/Qmdsb2j9kXLUCdQRpavKiu7QtoPN3JQuzSVWrFPJjSxevr.json,4,mixed,1.0,0.35,Violin,Violin,100.0,92.5,100.0
+melita,Recessional / Melita / Lest We Forget,./data/8/20/QmQFz3RPxzK2W2ZzUvD7RRSboNwmMVXiZea3GB1tsmLEvk.json,4,mixed,0.98,0.38,Trumpet,Trumpet,97.6,90.1,97.6
+nearer,Nearer my God to Thee,./data/10/24/QmSHeNH8CcYKsAomqJSxyPoDZi2GiUj7FxJNNZwgAYN6hr.json,4,mixed,1.0,0.37,Violin I,Violin I,95.2,88.7,95.2
+nearer,Nearer My God To Thee,./data/10/34/QmSNjHYp7UApMudLUGAqDTFqLayjuL8AfUS6HvL5Lwhq3S.json,4,mixed,0.98,0.33,Violin I,Violin I,73.8,75.3,73.8
+patapan,Patapan by David Newman - Bernard de la Monnoye (1641-1728),./data/10/39/QmSQgFRq9mHhyHjnEBa7h82r7P3UPPPbyx23Ns6R2BUdHv.json,4,mixed,1.0,0.48,"Church Organ, Soprano","Church Organ, Soprano",100.0,95.5,100.0
+royaldavid,Once in royal David's city,./data/10/55/QmSYiwrzmoJ7DVLNLLdAYtFLQfKw3ZJd2AAyNauLL6Zi7F.json,4,mixed,1.0,0.37,Soprano,Soprano,100.0,87.5,100.0
+trumpetvol,The Prince of Denmarks March Brass Quintet,./data/2/48/Qmcvc3hb58iqE8TV8GvPEM4VC9Gpu7nVwjNeka76giVbT6.json,6,mixed,0.81,0.43,Trumpet I in C,Trumpet I in C,70.5,69.1,68.7
+trumpetvol,Trumpet Voluntary Clarke Arr MW,./data/9/50/QmRwAQgqoap1S189agk9DA8aKtuEAc5ma1xoGS8SJXDYPQ.json,5,mixed,0.89,0.29,Viool,Viool,99.8,83.5,99.8
+gaudete,Gaudete - SATB + Solo,./data/0/56/QmazT5YQzZ8qdV5d1i2RyMEGp22aXe5TUfRVa8SbZd6hM5.json,4,"on top, alone",1.0,0.27,Sopraan,Sopraan,100.0,100.0,100.0
+housetop,Up On The Housetop,./data/14/57/QmWZkyte1jnCWm8BGrxGYadzny5r1etETfFP7HiCQeDxse.json,4,"on top, alone",0.98,0.2,"Church Organ, Church Organ","Church Organ, Church Organ",94.8,94.0,94.8
+slane,Be Thou My Vision,./data/14/55/QmWYJSbHwXo9aWnrLZLuc1ATpZFGpb4UDo5nwbADdbsqBW.json,4,"on top, alone",1.0,0.26,BaccidentalFlat Trumpets,BaccidentalFlat Trumpets,100.0,94.4,100.0
+starcounty,Star Of The County Down - String Quartet,./data/6/46/QmNuVD9YGFGiHbHC4Pd1Tu4sbWQ2KHeQNak29ZoUwGuE26.json,4,"on top, alone",0.98,0.24,Violin 1,Violin 1,100.0,94.7,100.0
