@@ -29,7 +29,7 @@ addopts = "-q"
 [tool.ruff]
 line-length = 100
 # research scripts, kept as they were run; training/work.py and the pages there are checked by hand
-extend-exclude = ["training"]
+extend-exclude = ["training", "benchmark/independent/scripts"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]
