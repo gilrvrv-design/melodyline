@@ -112,6 +112,12 @@ Earlier checks on the original model found a 0.6 point advantage on the music it
 learned from. Transposing a piece, shuffling its players or making every note equally
 loud changed 1% to 8% of its answers. These checks predate the orchestral trees.
 
+**Independent songs and other systems.** On 300 songs with a singer drawn at random from
+the Lakh MIDI data set, 1.3.0 scored 87.51%. A simple part picker trained on the same
+practice files scored 89.91%, two published neural networks 50% to 53%, and the highest
+note 51.79%. On known pieces for three or more players melodyline leads them all.
+[Test sets and scores](benchmark/independent/README.md)
+
 Which files, how the right answers were made, and what these figures cannot show:
 [BENCHMARK.md](BENCHMARK.md).
 

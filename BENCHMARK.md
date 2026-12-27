@@ -177,6 +177,14 @@ The final refit excluded six training and two development excerpts. Its settings
 were fixed before repeating the measurements. The 70 extra cases were set up
 after the final fit. Related source music may exist in older training collections.
 
+## Independent sets and other systems
+
+300 songs with a singer were drawn at random from the Lakh MIDI data set, under rules fixed
+before scoring. On them 1.3.0 scores 87.51%, a simple part picker trained on the same
+practice files 89.91%, and the highest note 51.79%. The
+[file lists, all scores and the method](benchmark/independent/README.md) also cover two
+published neural networks, 130 hymn files and the 278 files above.
+
 ## What the scores can and cannot show
 
 - **The answers are a program's.** Where the matching program marks a wrong note, both the
