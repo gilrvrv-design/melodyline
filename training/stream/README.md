@@ -34,3 +34,16 @@ score these sets; `load.py` reads the paper's pickles without running their code
 `ones.py` scores the exams' one-player versions.
 
 Per-piece scores of each run are in `results/` (`*_new` = with the one-stream trees).
+
+## Beside 1.3.0 and Duet's first model (one-player files, F1 percent)
+
+| Set | Files | Duet's first model | 1.3.0 | These trees |
+|---|---:|---:|---:|---:|
+| The two exams' one-player versions | 29 | 92.4 | 92.7 | 92.0 |
+| Short simple pieces, one player | 19 | 97.5 | 97.5 | 96.9 |
+| Mozart sonatas | 38 | 93.2 | 93.9 | 93.2 |
+| POP909, the singer's line | 100 | 60.2 | 61.3 | 70.5 |
+
+With two players or more the answer is 1.3.0's, note for note (checked on the 206
+two-player short pieces). Duet's twenty melody checks pass. `ones_duet.py` scores Duet's
+first model on the exams' one-player versions; `results/*_duet.json` hold its scores.
