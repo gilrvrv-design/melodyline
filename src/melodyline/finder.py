@@ -13,6 +13,7 @@ from melodyline.context import chances_around
 from melodyline.duets import duet_chance
 from melodyline.notes import Notes
 from melodyline.path import best_line
+from melodyline.stream import stream_chance
 from melodyline.trees import Trees
 
 MISSING = -99.0  # what the first trees were given for a clue that a note does not have
@@ -27,9 +28,12 @@ def _trees() -> tuple[Trees, Trees]:
 def find_melody(
     players: list[list[tuple[float, float, int, int]]],
     time_signature: tuple[int, int] = (4, 4),
+    with_lead: bool = False,
 ) -> list[tuple[int, int]]:
     """The melody's notes, in time order, as (player, index in that player's notes). Each
-    note is (start, duration, pitch, velocity), its times in beats of ``time_signature``."""
+    note is (start, duration, pitch, velocity), its times in beats of ``time_signature``.
+    ``with_lead`` adds the lead instrument's notes where nobody sings (an introduction, a
+    solo between verses), for one player playing everything."""
     if not any(players):
         return []
     notes = Notes.of(players, time_signature)
@@ -43,6 +47,8 @@ def find_melody(
     chance = second.chance(context)
     if notes.players == 2:
         chance = duet_chance(notes, clean, initial, context, chance)
+    elif notes.players == 1:
+        chance = stream_chance(notes, clean, initial, context, chance, with_lead)
     else:
         chance = carried(notes, chance, clues)
     melody = {*best_line(notes, chance), *np.flatnonzero(notes.alone).tolist()}
