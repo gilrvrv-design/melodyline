@@ -32,3 +32,5 @@ as they are) and 81.6, MidiBERT 77.2 and 93.0, for the singer's line; Simonetta 
 network 89.1 and MidiBERT 98.7 for the singer's or the lead's. `pop.py` and `run.py`
 score these sets; `load.py` reads the paper's pickles without running their code.
 `ones.py` scores the exams' one-player versions.
+
+Per-piece scores of each run are in `results/` (`*_new` = with the one-stream trees).
