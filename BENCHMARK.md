@@ -71,7 +71,7 @@ Each has its own page, with its table, its method and what it cannot show.
 | Check | What it is | Result |
 |---|---|---|
 | [Other systems and independent sets](benchmark/independent/README.md) | 300 songs with a singer drawn at random from Lakh, 130 hymn files and the 278 files above; a part picker and two published networks | On the random songs 1.3.0 87.51, the part picker 89.91, the networks 50 to 53. On well-known pieces for three or more players 1.3.0 leads them all |
-| [Orchestral excerpts](benchmark/orchestra.md) | 21 movements with a musician's melody marking, two excerpts each; ten symphony movements of a second collection | 79.78 (measures 1–40) and 71.47 (41–80); 79.62 on the second collection |
+| [Orchestral excerpts](benchmark/orchestra.md) | 21 movements with a musician's melody marking, two excerpts each; ten symphony movements of a second collection | 79.78 (measures 1–40) and 71.47 (41–80), the part picker 66.65 and 58.09, the highest note 73.43 and 67.02; 79.62 on the second collection |
 | [Short simple pieces](benchmark/simple.md) | 225 short written pieces for one or two players | 91.8, the highest note 91.1; 67.6 on the 11 pieces whose melody lies below the other part |
 | [A part above the melody](benchmark/above.md) | 42 written scores for four to twelve players | 98.7 with the melody on top, 64.6 where a part sits above it |
 | [Two players](benchmark/duets.md) | The checks made for 1.3.0's two-player trees, beside Duet's bundled model | 95.48 on 494 practice cases (1.2.1: 95.31) |

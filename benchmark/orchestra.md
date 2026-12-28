@@ -29,6 +29,24 @@ in familiar works. By 1.2.1 these 21 movements had been examined many times, in 
 analysis of where the errors come from, so its change was chosen on the 69 training
 movements alone (measures 41–80: 69.05% to 71.16%) and then confirmed on other music.
 
+**Other methods on the same excerpts.** The part picker of the
+[independent sets](independent/README.md) and the highest note were scored on the
+same 42 excerpts with the same rule ([orchestra_others.csv](orchestra_others.csv),
+[the script](independent/scripts/orchestra_others.py)).
+
+| Measures | 1.3.0 | Part picker, all notes | Part picker, top notes | Highest note |
+|---|---:|---:|---:|---:|
+| 1–40 | 79.78 | 66.32 | 66.65 | 73.43 |
+| 41–80 | 71.47 | 58.03 | 58.09 | 67.02 |
+
+1.3.0 leads the part picker with top notes by 13.1 points (95% interval, resampling the 7
+works: 5.9 to 19.3) and 13.4 points (10.6 to 17.1). Its lead over the highest note, 6.4
+points (−1.4 to 11.2) and 4.5 points (−3.2 to 10.3), is not certain: in Bach's fourth
+Brandenburg Concerto the highest note is ahead in 5 of 6 excerpts. These movements were
+examined during development, so the leads may be optimistic. The part picker was retrained
+for this check; its by-bar scores on the other sets differ from the published ones by up to
+1.5 points. The script's own intervals resample movements, not works.
+
 ## A second collection
 
 The [MCTL Symphony Dataset](https://github.com/kyuchia/mctl-symphony-dataset) marks
