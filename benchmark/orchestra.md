@@ -47,6 +47,9 @@ examined during development, so the leads may be optimistic. The part picker was
 for this check; its by-bar scores on the other sets differ from the published ones by up to
 1.5 points. The script's own intervals resample movements, not works.
 
+The two published networks on these excerpts: 69.17 (CNN) and 57.36 (LStoM) against 75.63
+for 1.3.0, the mean of both excerpts ([the networks on the other sets](independent/classical/README.md#the-networks-on-the-other-sets)).
+
 ## A second collection
 
 The [MCTL Symphony Dataset](https://github.com/kyuchia/mctl-symphony-dataset) marks
@@ -69,5 +72,9 @@ With three players or more, 1.3.0 runs the code of 1.2.2, which gave 1.2.1's ans
 every one of these windows when scored with the same reader. A separate
 reconstruction of that reader, made for 1.3.0 without it, used 91 windows and gave
 64.98% for 1.2.0 and 66.13% for 1.2.1 and 1.3.0 alike.
+
+A third reader, rebuilt for [the networks' check](independent/classical/README.md#the-networks-on-the-other-sets),
+gives 1.3.0 65.42 on 67 windows of these movements, the CNN 58.10 to 68.50 and LStoM 58.46.
+
 
 Back to [the benchmark](../BENCHMARK.md).

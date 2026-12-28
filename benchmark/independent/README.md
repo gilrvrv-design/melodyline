@@ -60,6 +60,14 @@ On 61 of the 86 published test songs, with all notes in one part, the best LStoM
 73.43, melodyline 62.04, the best CNN 55.39 and the highest note 51.47. The other 25 songs
 were left out because melodyline had used them.
 
+## Classical themes, more sets for the networks, the labels
+
+Added later, [on their own page](classical/README.md): 516 Lakh files in which a classical
+theme was found (melodyline 83.08, the part picker by bar with top notes 83.54, the highest
+note 77.85; with one player 86.68 against the highest note's 93.04), the two networks on the
+CMU songs and the orchestral sets, and a check that words and track names point to the same
+part (95.7% of 671 songs).
+
 ## The systems
 
 - **Part picker** ([partsys.py](scripts/partsys.py), [rules](picker_rules.md)): boosted
