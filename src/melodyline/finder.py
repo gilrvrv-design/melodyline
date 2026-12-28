@@ -48,7 +48,8 @@ def find_melody(
     if notes.players == 2:
         chance = duet_chance(notes, clean, initial, context, chance)
     elif notes.players == 1:
-        chance = stream_chance(notes, clean, initial, context, chance, with_lead)
+        played = next(p for p in players if p)
+        chance = stream_chance(notes, played, clean, initial, context, chance, with_lead)
     else:
         chance = carried(notes, chance, clues)
     melody = {*best_line(notes, chance), *np.flatnonzero(notes.alone).tolist()}
