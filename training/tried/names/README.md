@@ -1,4 +1,4 @@
-# A track's name as a hint (`find_melody(..., lead=)`): results
+# A track's name as a hint (`find_melody(..., lead=)`): kept
 
 Rules: [RULES.md](RULES.md), written first. Nothing is learned here; the trees are 1.3.0's.
 

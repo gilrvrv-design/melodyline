@@ -44,6 +44,9 @@ midi_of_melody("song.mid", melody).save("melody.mid")
 
 For notes that are not in a MIDI file, `find_melody(players, time_signature)` takes each
 player's notes as (start, duration, pitch, velocity), in beats, and says which are the melody.
+Where something says which player has the melody, as a track named "melody" or "vocals"
+does, `find_melody(players, time_signature, lead=2)` leans towards that player's notes and
+still follows the melody when it goes elsewhere. `melody_of_midi` does not read names.
 
 ## How it works
 
