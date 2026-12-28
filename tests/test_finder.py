@@ -177,3 +177,25 @@ def test_any_notes_have_a_melody_one_note_at_a_time(players, signature):
     starts = [players[p][i][0] for p, i in found]
     assert found and len(set(found)) == len(found)
     assert np.all(np.diff(starts) > 0)
+
+
+def _three_players():
+    """A tune, a line a third above it in the same rhythm, and a bass."""
+    tune = [60, 62, 64, 65, 67, 65, 64, 62] * 4
+    low = [(float(i), 1.0, p, 80) for i, p in enumerate(tune)]
+    high = [(float(i), 1.0, p + 4, 80) for i, p in enumerate(tune)]
+    bass = [(float(i), 4.0, 36, 70) for i in range(0, len(tune), 4)]
+    return [high, low, bass]
+
+
+def test_a_player_said_to_lead_is_leaned_towards():
+    players = _three_players()
+    plain = find_melody(players)
+    led = find_melody(players, lead=1)
+    assert sum(p == 1 for p, _ in led) > sum(p == 1 for p, _ in plain)
+    assert sum(p == 1 for p, _ in led) >= 0.9 * len(players[1])
+
+
+def test_no_player_said_to_lead_changes_nothing():
+    players = _three_players()
+    assert find_melody(players, lead=None) == find_melody(players)
