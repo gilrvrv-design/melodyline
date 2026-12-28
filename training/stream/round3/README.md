@@ -34,7 +34,8 @@ A = 1 loses 1.5 on classical piano and could not be chosen; of the other two, 0.
 | The benchmark's one-player files | 29 | 92.70 | 91.97 | 91.87 | −0.84 (−1.72 to −0.11) |
 
 The benchmark's one-player files are lower beyond chance (7 files lower by a point or more, 1 higher), so by the rules
-this is not kept. The short simple pieces were not scored after that. The losses are well-known classical and
+this is not kept. The short simple pieces for one player, 19: 97.50 before and 96.88 now (3 lower by a point or more,
+1 higher). With two players or more the answer is 1.3.0's, note for note, in all 237 short simple pieces. The losses are well-known classical and
 light-classical pieces arranged for piano (Habanera, the Bridal Chorus, the Largo of Dvořák's ninth, Maple Leaf Rag),
 where the gate takes an arrangement of a piece for a song's.
 
