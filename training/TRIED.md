@@ -182,7 +182,7 @@ of 1.2.2.
 The practice sets were the wrong evidence. Put into the Duet application, 1.2.2 failed
 five of its twenty checks on short simple pieces, which no set here held; with these
 trees all twenty pass. On 225 short written pieces gathered afterwards
-([BENCHMARK.md](../BENCHMARK.md#short-simple-pieces)) the three models are level. So
+([BENCHMARK.md](../benchmark/simple.md)) the three models are level. So
 1.3.0 takes them: what they add is not a higher average but the short pieces the
 earlier trees got right, kept. Their gain on unseen two-player music is still not
 shown.

@@ -87,36 +87,11 @@ versions of 51 pieces):
 For songs with a band and singer, the model averaged 94.01% on 121 files.
 The highest note averaged 52.53%.
 
-**Duet.** On the eleven Hub arrangements, 1.3.0 averaged 95.48% against 94.79%
-for 1.2.1 and 95.32% for Duet’s bundled model. The small margin over Duet is uncertain.
-On 70 more arrangements made from vocal scores after the weights were frozen, the
-corresponding means were 91.56%, 90.36% and 90.43%. See the
-[duet checks](BENCHMARK.md#duet-checks-in-130) for declines and limitations.
-
-**Short simple pieces.** On 225 short written pieces for one or two players (hymns,
-dance tunes with a bass, folk and children's songs; none used in training), 1.3.0
-averaged 91.8%, Duet's bundled model 91.5%, 1.2.2 91.4% and the highest note 91.1%: no
-difference beyond chance. In nine pieces of ten the melody is on top. Where it lies
-below the other part (11 pieces) all models fall to 68–77%.
-[Method](BENCHMARK.md#short-simple-pieces)
-
-**Orchestral scores.** On 21 movements with human melody annotations, the additional
-trees raised mean F1 from 76.70% to 79.78% in measures 1–40 and from 64.30% to 71.47%
-in measures 41–80. These are separate excerpts of the same movements, each scored
-with uniform velocity. Seven of the 42 excerpts got worse. On ten symphony movements
-from another collection, never used before, 1.2.1 scored 79.62% against 78.79% for
-1.2.0; later versions give the same answers there.
-[Scores by movement](benchmark/orchestra.csv) · [Method](BENCHMARK.md#orchestral-excerpts)
-
-Earlier checks on the original model found a 0.6 point advantage on the music it
-learned from. Transposing a piece, shuffling its players or making every note equally
-loud changed 1% to 8% of its answers. These checks predate the orchestral trees.
-
-**Independent songs and other systems.** On 300 songs with a singer drawn at random from
-the Lakh MIDI data set, 1.3.0 scored 87.51%. A simple part picker trained on the same
-practice files scored 89.91%, two published neural networks 50% to 53%, and the highest
-note 51.79%. On known pieces for three or more players melodyline leads them all.
-[Test sets and scores](benchmark/independent/README.md)
+More checks, each on its own page: [other systems and independent
+sets](benchmark/independent/README.md), [orchestral excerpts](benchmark/orchestra.md),
+[short simple pieces](benchmark/simple.md), [a part above the
+melody](benchmark/above.md), [two players](benchmark/duets.md) and [every release on the
+same files](benchmark/history.md).
 
 Which files, how the right answers were made, and what these figures cannot show:
 [BENCHMARK.md](BENCHMARK.md).
