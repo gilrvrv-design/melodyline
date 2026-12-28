@@ -3,7 +3,7 @@
 [The rules](RULES.md) were written first. The scripts are the first round's with three changes: more kinds of music in
 their plain versions (`prep.py`), every kind weighing alike, and twelve numbers describing the whole piece (`piece.py`).
 
-Learned from: 749 POP909 songs, 257 folk tunes, 82 classical piano pieces, 82 solos over a piano, 62 art songs, 44 CMU
+Learned from: 749 POP909 songs, 249 folk tunes, 82 classical piano pieces, 82 solos over a piano, 62 art songs, 44 CMU
 songs, 25 sung scores and 6 rags, 350 notes of each. Held back to choose by: 156 pieces.
 
 ## On the pieces held back (F1 of the melody's notes, percent)
