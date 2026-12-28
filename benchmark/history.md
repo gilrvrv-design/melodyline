@@ -47,4 +47,10 @@ This changed one band file compared with 1.2.1. The other seven eligible files
 kept orchestral scoring. The band improvement is a regression check on a known
 case. It does not establish that the change generalizes to other bands.
 
+## 1.4.0
+
+1.4.0 adds `lead`, the player said to have the melody ([a track's name as a hint](../training/tried/names/README.md)).
+The trees are those of 1.3.0, and without `lead` every answer is 1.3.0's, so the scores
+on these pages, given for 1.3.0, hold for 1.4.0.
+
 Back to [the benchmark](../BENCHMARK.md).

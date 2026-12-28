@@ -47,6 +47,7 @@ player's notes as (start, duration, pitch, velocity), in beats, and says which a
 Where something says which player has the melody, as a track named "melody" or "vocals"
 does, `find_melody(players, time_signature, lead=2)` leans towards that player's notes and
 still follows the melody when it goes elsewhere. `melody_of_midi` does not read names.
+This is new in 1.4.0, whose trees and answers are otherwise those of 1.3.0.
 
 ## How it works
 
