@@ -48,7 +48,7 @@ files the figure is 98.0% of 498 files ([a track's name as a hint](../../../trai
 | File | What it holds |
 |---|---|
 | `classical_scores.csv` | F1 of every system on each of the 516 files. The report first called it `classical_themes.csv` |
-| `classical_answers.json.gz` | The judged places: for each file (by MD5) the theme and its onsets in quarter notes, pitch classes and whether each was found |
+| [`classical/files.csv`, `classical/answers.json.gz`](https://github.com/gilrvrv-design/melodyline-songs/tree/05a592f1aea7a917ff0d393263fe01f4dce795cf/tests/classical) in melodyline-songs | The test set: MD5 sum, players, work and themes; and the judged places, for each file the theme and its onsets in quarter notes, pitch classes and whether each was found |
 | `classical_rules.md` | How the set was made and scored, and its limits |
 | `networks.csv` | The networks and melodyline on the CMU songs, the orchestral excerpts and the symphony windows |
 | `label_check.csv` | 671 songs with words and a melody name: do both point to the same part? |
@@ -65,6 +65,9 @@ No MIDI files and no trained weights are included.
 python table.py
 python scripts/score_classical.py <repository> <lmd_full folder> [first n files]
 ```
+
+`score_classical.py` reads the answers as `classical_answers.json.gz` in this folder: copy
+`classical/answers.json.gz` of melodyline-songs here under that name first.
 
 Checked against `main` `e54c983`: melodyline's score is the same on all 516 files. The highest note differs on 3 files, probably where two notes tie for the top; its mean is the same (77.85).
 

@@ -3,8 +3,9 @@
 Two test sets for melodyline 1.3.0 that anyone can rebuild from the
 [Lakh MIDI data set](https://colinraffel.com/projects/lmd/), and the scores of other systems
 on them and on the 278 files of [versions.csv](../versions.csv). All figures are mean file
-F1 in percent. The MIDI files are other people's work and are not here; the lists name each
-one by its MD5 sum, which is its file name in `lmd_full`.
+F1 in percent. The MIDI files are other people's work and are not here. The lists of the
+test sets and their answers are in [melodyline-songs](https://github.com/gilrvrv-design/melodyline-songs/tree/05a592f1aea7a917ff0d393263fe01f4dce795cf/tests); they name each file by its MD5
+sum, which is its file name in `lmd_full`.
 
 **Please keep these files out of training and tuning.** They only work as a test while no
 model has learned from them. If one is used to choose a model, say so next to the score.
@@ -99,7 +100,7 @@ their intended use.
 
 | File | What it holds |
 |---|---|
-| `random_songs.csv`, `hymn_files.csv` | The test sets: MD5 sum, players and, for the random songs, the track and channel that sing |
+| [`random/songs.csv`, `hymns/files.csv`](https://github.com/gilrvrv-design/melodyline-songs/tree/05a592f1aea7a917ff0d393263fe01f4dce795cf/tests) in melodyline-songs | The test sets: MD5 sum, players and, for the random songs, the track and channel that sing |
 | `random_scores.csv`, `versions_scores.csv`, `hymn_scores.csv`, `pop909_scores.csv` | F1 of every system and variant on each file |
 | `table.py` | Prints the first three sets' figures and intervals: `python table.py` |
 | `scripts/` | The scripts as they were run, kept as a record. They expect the archives and the [exam files](../../training/README.md#exams) in one working folder. The network ports are not included. |
