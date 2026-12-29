@@ -5,7 +5,7 @@ import sys
 import mido
 from test_finder import BASS, TWINKLE
 
-from melodyline import melody_of_midi, midi_of_melody
+from melodyline import led_of_midi, melody_of_midi, midi_of_melody
 from melodyline.__main__ import main
 
 BEAT = 480
@@ -58,3 +58,36 @@ def test_the_command_writes_the_melody(tmp_path, monkeypatch, capsys):
     main()
     assert "32 melody notes" in capsys.readouterr().out
     assert len(melody_of_midi(tmp_path / "song.melody.mid")) == 32
+
+
+def named_song():
+    """A tune, from its ninth bar a line a third above it, and a bass: a track each, named."""
+    tune = [60, 62, 64, 65, 67, 65, 64, 62] * 8
+    lines = (
+        ("Strings", 32, 1, [p + 4 for p in tune[32:]]),
+        ("Lead Vocal", 0, 1, tune),
+        ("Bass", 0, 4, [36] * (len(tune) // 4)),
+    )
+    midi = mido.MidiFile(ticks_per_beat=BEAT)
+    midi.tracks.append(mido.MidiTrack([mido.MetaMessage("track_name", name="A Song")]))
+    for channel, (name, rest, length, pitches) in enumerate(lines):
+        track = mido.MidiTrack([mido.MetaMessage("track_name", name=name)])
+        for at, p in enumerate(pitches):
+            wait = rest * BEAT if at == 0 else 0
+            track.append(mido.Message("note_on", channel=channel, note=p, velocity=80, time=wait))
+            track.append(mido.Message("note_off", channel=channel, note=p, time=length * BEAT))
+        midi.tracks.append(track)
+    return midi
+
+
+def test_a_file_s_named_track_is_a_hint_the_music_bears_out():
+    led = led_of_midi(named_song())
+    assert led.named == (2, 1) and led.used
+    unled = melody_of_midi(named_song())
+    assert sum(n.track == 2 for n in led.melody) > sum(n.track == 2 for n in unled)
+    assert melody_of_midi(named_song(), names=True) == led.melody
+
+
+def test_names_are_not_read_unless_asked():
+    led = led_of_midi(named_song(), names=False)
+    assert led.named is None and not led.used and led.melody == melody_of_midi(named_song())

@@ -76,7 +76,7 @@ Each has its own page, with its table, its method and what it cannot show.
 | [Short simple pieces](benchmark/simple.md) | 225 short written pieces for one or two players | 91.8, the highest note 91.1; 67.6 on the 11 pieces whose melody lies below the other part |
 | [A part above the melody](benchmark/above.md) | 42 written scores for four to twelve players | 98.7 with the melody on top, 64.6 where a part sits above it |
 | [Two players](benchmark/duets.md) | The checks made for 1.3.0's two-player trees, beside Duet's bundled model | 95.48 on 494 practice cases (1.2.1: 95.31) |
-| [A track's name as a hint](training/tried/names/README.md) | `find_melody`'s `lead`, given the one track a file names as the melody or the voice | The name is the singer's part in 98.0% of 498 files told by their words; on those the hint gives 98.1 against 96.2, and 55.5 against 63.4 in the ten where the name is wrong. No well-known piece changes |
+| [A track's name as a hint](training/tried/names/round2/README.md) | `melody_of_midi(midi, names=True)`: the one track a file names as the melody or the voice, used where the music bears it out | The name is the singer's part in 97.4% of 155 files told by their words that nothing was chosen on. On 99 test songs, the 21 with a named part have 98.70 against 97.48 and the others do not change; in ten files where the name is wrong, 62.1 against 63.4. No benchmark group changes by more than 0.01. A judge of the named part beside the check was [tried and not kept](training/tried/names/round3/README.md) |
 | [From 1.1.0 to 1.3.0](benchmark/history.md) | Every release on the 278 files, and what changed | 271 of 278 files kept their score in 1.3.0 |
 
 ## What the scores can and cannot show

@@ -1,4 +1,4 @@
-# A track's name as a hint (`find_melody(..., lead=)`): kept
+# A track's name as a hint (`find_melody(..., lead=)`): kept, then changed in [the second round](round2/README.md)
 
 Rules: [RULES.md](RULES.md), written first. Nothing is learned here; the trees are 1.3.0's.
 
@@ -13,6 +13,9 @@ voice 1,486; several 167; exactly one 498, and it is the singer's part in 488 (9
 | The name is the singer | 486 | 96.9 | 98.1 | 98.7 | 99.0 | 99.1 | 98.6 | 97.9 | 97.3 | 99.5 |
 | The name is not the singer | 10 | 63.4 | 62.1 | 57.4 | 55.5 | 41.2 | 61.9 | 61.9 | 63.4 | 20.3 |
 | Songs kept out of training | 26 | 94.0 | 94.7 | 96.1 | 98.3 | 98.9 | 95.8 | 95.8 | 94.1 | 99.3 |
+
+**Corrected in [the second round](round2/README.md):** `score.py`'s `held` is wrong, and only 8 of these 26 songs were kept
+out of training. The 21 that were have 97.5 with 1.3.0 and 98.7 with W=4.
 
 The boost adds W to the log odds of the named part's notes after the second trees. The checked name runs 1.3.0 and, where
 that share or more of its line lies in the named part, answers with the named part's top line. Most of these songs were
