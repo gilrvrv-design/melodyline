@@ -53,4 +53,10 @@ case. It does not establish that the change generalizes to other bands.
 The trees are those of 1.3.0, and without `lead` every answer is 1.3.0's, so the scores
 on these pages, given for 1.3.0, hold for 1.4.0.
 
+## 1.5.0
+
+1.5.0 reads a file's track names itself and checks the hint against the music
+([second round](../training/tried/names/round2/README.md)); with two players `lead` is ignored. The trees
+are those of 1.3.0, and without names every answer is 1.3.0's.
+
 Back to [the benchmark](../BENCHMARK.md).

@@ -8,7 +8,8 @@ from typing import NamedTuple
 
 import mido
 
-from melodyline.finder import find_melody
+from melodyline.finder import find_led
+from melodyline.names import Part, named_player
 
 DRUMS = 9  # the channel drums are on; they have no melody
 PIANO = 0  # the program a melody is written with
@@ -25,9 +26,25 @@ class Note(NamedTuple):
     channel: int
 
 
-def melody_of_midi(midi: mido.MidiFile | str | Path) -> list[Note]:
+def melody_of_midi(midi: mido.MidiFile | str | Path, names: bool = False) -> list[Note]:
     """The melody's notes, in time order. Each channel of each track is a player; the file's
-    first time signature is taken for all of it."""
+    first time signature is taken for all of it. With ``names``, a track named as the
+    melody or the voice is a hint (``led_of_midi``)."""
+    return led_of_midi(midi, names).melody
+
+
+class LedNotes(NamedTuple):
+    """A file's melody and what its track names had to say (``led_of_midi``)."""
+
+    melody: list[Note]
+    named: tuple[int, int] | None  # the (track, channel) named as the melody, if one is
+    used: bool  # whether that hint was used: not where the music does not bear it out
+
+
+def led_of_midi(midi: mido.MidiFile | str | Path, names: bool = True) -> LedNotes:
+    """``melody_of_midi``, with the part the track names say has the melody
+    (melodyline.names) and whether the melody was found leaning towards it
+    (``find_led``)."""
     midi = _opened(midi)
     players: dict[tuple[int, int], list[Note]] = defaultdict(list)
     for note in _notes(midi):
@@ -36,12 +53,29 @@ def melody_of_midi(midi: mido.MidiFile | str | Path) -> list[Note]:
     beats, unit = _time_signature(midi)
     beat = midi.ticks_per_beat * 4 / unit
     parts = list(players.values())
+    called = _track_names(midi)
+    lead = None
+    if names:
+        lead = named_player(
+            [Part(t, c, called.get(t, ""), len(part)) for (t, c), part in players.items()]
+        )
 
     def in_beats(n: Note) -> tuple[float, float, int, int]:
         return n.start / beat, (n.end - n.start) / beat, n.pitch, n.velocity
 
-    found = find_melody([[in_beats(n) for n in part] for part in parts], (beats, unit))
-    return [parts[player][i] for player, i in found]
+    found = find_led([[in_beats(n) for n in part] for part in parts], (beats, unit), lead)
+    named = None if lead is None else list(players)[lead]
+    return LedNotes([parts[player][i] for player, i in found.melody], named, found.used)
+
+
+def _track_names(midi: mido.MidiFile) -> dict[int, str]:
+    """Each named track's first name."""
+    called: dict[int, str] = {}
+    for number, track in enumerate(midi.tracks):
+        for message in track:
+            if message.type == "track_name":
+                called.setdefault(number, message.name)
+    return called
 
 
 def midi_of_melody(midi: mido.MidiFile | str | Path, melody: list[Note]) -> mido.MidiFile:

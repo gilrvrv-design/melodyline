@@ -20,8 +20,17 @@ Where one line plays alone for a bar or more, whoever plays it, it is all melody
 so is music that is one line throughout.
 """
 
-from melodyline.finder import find_melody
-from melodyline.midi import Note, melody_of_midi, midi_of_melody
+from melodyline.finder import Led, find_led, find_melody
+from melodyline.midi import LedNotes, Note, led_of_midi, melody_of_midi, midi_of_melody
 
-__all__ = ["Note", "find_melody", "melody_of_midi", "midi_of_melody"]
-__version__ = "1.4.0"
+__all__ = [
+    "Led",
+    "LedNotes",
+    "Note",
+    "find_led",
+    "find_melody",
+    "led_of_midi",
+    "melody_of_midi",
+    "midi_of_melody",
+]
+__version__ = "1.5.0"

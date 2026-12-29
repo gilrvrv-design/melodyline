@@ -44,10 +44,14 @@ midi_of_melody("song.mid", melody).save("melody.mid")
 
 For notes that are not in a MIDI file, `find_melody(players, time_signature)` takes each
 player's notes as (start, duration, pitch, velocity), in beats, and says which are the melody.
-Where something says which player has the melody, as a track named "melody" or "vocals"
-does, `find_melody(players, time_signature, lead=2)` leans towards that player's notes and
-still follows the melody when it goes elsewhere. `melody_of_midi` does not read names.
-This is new in 1.4.0, whose trees and answers are otherwise those of 1.3.0.
+A MIDI file's track names can say who has the melody: `melody_of_midi(midi, names=True)`
+takes a track named "Melody" or "Lead Vocal" as a hint, and `led_of_midi(midi)` also tells
+which part was named and whether the hint was used. The hint is checked against the music:
+the melody is found without it first, and the named part is leaned towards only if a fifth
+of that melody or more is already its own. For notes that are not in a file,
+`find_led(players, time_signature, lead=2)` does the same for a player said to lead. With
+two players there is no hint: nothing was measured there. New in 1.5.0, whose trees are
+those of 1.3.0; without names every answer is 1.3.0's.
 
 ## How it works
 

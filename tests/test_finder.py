@@ -7,7 +7,7 @@ import pytest
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
-from melodyline import find_melody
+from melodyline import find_led, find_melody
 from melodyline.notes import cheapest
 
 # "Twinkle", a note a beat, and a bass in half notes under it
@@ -188,12 +188,37 @@ def _three_players():
     return [high, low, bass]
 
 
-def test_a_player_said_to_lead_is_leaned_towards():
+def _joined_later():
+    """A tune and a bass; from the third bar a line a third above the tune, in its rhythm."""
+    high, low, bass = _three_players()
+    return [high[8:], low, bass]
+
+
+def test_a_hint_the_music_bears_out_is_leaned_towards():
+    players = _joined_later()
+    plain, led = find_led(players), find_led(players, lead=1)
+    assert led.used and led.share >= 0.2
+    assert sum(p == 1 for p, _ in led.melody) > sum(p == 1 for p, _ in plain.melody)
+
+
+def test_a_hint_the_music_does_not_bear_out_is_not_used():
+    """The melody found without the hint has none of the said player's notes."""
     players = _three_players()
-    plain = find_melody(players)
-    led = find_melody(players, lead=1)
-    assert sum(p == 1 for p, _ in led) > sum(p == 1 for p, _ in plain)
-    assert sum(p == 1 for p, _ in led) >= 0.9 * len(players[1])
+    led = find_led(players, lead=1)
+    assert not led.used and led.melody == find_melody(players)
+
+
+def test_with_two_players_there_is_no_hint():
+    high, low, _ = _joined_later()
+    led = find_led([high, low], lead=1)
+    assert not led.used and led.melody == find_melody([high, low])
+
+
+def test_the_lead_is_counted_among_the_players_as_given():
+    """A player without notes before it does not move it."""
+    players = _joined_later()
+    moved = find_led([[], *players], lead=2).melody
+    assert [(p - 1, i) for p, i in moved] == find_led(players, lead=1).melody
 
 
 def test_no_player_said_to_lead_changes_nothing():
