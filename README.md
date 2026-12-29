@@ -48,7 +48,7 @@ A MIDI file's track names can say who has the melody: `melody_of_midi(midi, name
 takes a track named "Melody" or "Lead Vocal" as a hint, and `led_of_midi(midi)` also tells
 which part was named and whether the hint was used. The hint is checked against the music:
 the melody is found without it first, and the named part is leaned towards only if a fifth
-of that melody or more is already its own, or the part itself looks like the melody's. For notes that are not in a file,
+of that melody or more is already its own. For notes that are not in a file,
 `find_led(players, time_signature, lead=2)` does the same for a player said to lead. With
 two players there is no hint: nothing was measured there. New in 1.5.0, whose trees are
 those of 1.3.0; without names every answer is 1.3.0's.

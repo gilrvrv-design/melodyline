@@ -1,5 +1,7 @@
 # A track's name, third round: a judge of the named part
 
+**Tried, not kept.** It meets its rules, but changes 3 of 495 really named files, one of them much for the worse.
+
 The rules were fixed first: [RULES.md](RULES.md). The second round's check blocks a wrong name and a right name whose
 part the model missed alike. Here the hint is used if the check passes **or** the named part itself looks like the
 melody's (`melodyline.part.part_chance`, 0.3 or more).
@@ -60,7 +62,9 @@ four of the judge's six leave the answer as it was), and one wrong name is now u
 
 ## What it shows
 
-- The rules are met, so the judge is in the library on this branch.
+- The rules are met, yet the judge is **not kept**: the library is as the second round left it (the check alone).
+  `part.py` here is the judge as it was in the library (`src/melodyline/part.py`, with `PART = 0.3` in `finder.py`,
+  commit 93af47c); `real.py` and the test again ran with it there.
 - The gain is small and rests on few files: 2 of 99 test songs, 3 of 495 really named files (+0.11 over all of them).
 - On real wrong names it does no better than trusting every name; nine files show little, but the look ahead in
   round 2 (a judge from elsewhere accepting none of five) is not matched by this judge.
