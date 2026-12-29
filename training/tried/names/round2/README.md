@@ -89,3 +89,13 @@ Left as measured, each a melody's name not recognised and never another's truste
 - names the words against catch by chance ("Bob Vocals" by "b v", "Charming melody" by "harm");
 - a file whose first track holds the notes, a one-track file among them: the first track's name is read as the title;
 - drums on the named track are not counted as a second part of it.
+
+## A look ahead, not a result: a second judge for the names the check blocks
+
+The check blocks 15 of the 473 scored files that are not test songs: 10 right names, 5 wrong. A track judge from
+elsewhere ([midi-melody-identification](https://github.com/lucainiaoge/midi-melody-identification), MIT, learned from
+about 50 files labelled by ear, not from names) ranks the named part first or second among its file's parts in all 10
+right ones and in none of the 5 wrong ones. Using the hint where the check passes or the judge ranks the part so would
+give 98.21 on these files (the check alone 97.63, no check 98.07) with the wrong names at 62.1 as now. The rule was
+read off these 15 files, so it shows only that a judge of the track can tell what the share cannot; one of our own,
+learned from the files told by their words, would have to be chosen and tested on files not seen here.
