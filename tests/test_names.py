@@ -11,7 +11,8 @@ def parts(*names, notes=64):
 
 
 @pytest.mark.parametrize(
-    "name", ["Melody", "MELODIE", "Lead Vocal", "vocals", "Vox", "Canto", "Kurt -Vocals-"]
+    "name",
+    ["Melody", "MELODIE", "Lead Vocal", "vocals", "Vox", "Canto", "Kurt -Vocals-", "Lead Voice"],
 )
 def test_a_name_of_the_melody_or_the_voice_says_so(name):
     assert says_melody(name)
@@ -19,7 +20,7 @@ def test_a_name_of_the_melody_or_the_voice_says_so(name):
 
 @pytest.mark.parametrize(
     "name",
-    ["Piano", "", "Backing Vocals", "Choir", "Voice Oohs", "Synth Voice", "Lead 6 (voice)"],
+    ["Piano", "", "Backing Vocals", "Choir", "Voice Oohs", "synth  voice", "Lead 6 (voice)"],
 )
 def test_other_names_do_not(name):
     assert not says_melody(name)
@@ -50,3 +51,9 @@ def test_the_first_track_s_name_is_the_song_s_title():
 def test_a_track_of_two_parts_names_neither():
     shared = [Part(1, 0, "Vocals", 64), Part(1, 1, "Vocals", 64), Part(2, 2, "Bass", 64)]
     assert named_player(shared) is None
+
+
+def test_every_general_midi_instrument_is_known():
+    from melodyline.names import _INSTRUMENTS
+
+    assert len(_INSTRUMENTS) == 128

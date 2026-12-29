@@ -27,13 +27,13 @@ instrument. In these files they change one named part of 477, a wrong one ("Synt
 
 ## 2. The music checks the name: S = 0.2
 
-On the files with a named part that are not test songs (470, scored in the first round; the name rule having learned
+On the files with a named part that are not test songs (475, scored in the first round; the name rule having learned
 nothing, the learning files were used with the choosing ones, which the rules did not foresee):
 
 | | Files | 1.3.0 | No check | S = 0.2 | S = 0.3 | S = 0.5 |
 |---|---:|---:|---:|---:|---:|---:|
-| All | 470 | 96.3 | 98.1 | 97.8 | 97.6 | 97.0 |
-| The name is the singer's | 460 | 97.1 | 99.0 | 98.6 | 98.3 | 97.8 |
+| All | 475 | 96.2 | 98.1 | 97.6 | 97.4 | 96.9 |
+| The name is the singer's | 465 | 96.9 | 99.0 | 98.4 | 98.1 | 97.6 |
 | The name is not | 10 | 63.4 | 55.5 | 62.1 | 62.1 | 62.1 |
 | Share of files where the hint is used | | | 100% | 97% | 96% | 91% |
 
@@ -66,3 +66,26 @@ ignored with fewer than three players, and the documentation says so.
 
 The test songs gain and no group is lower, so it is kept. The gain is smaller than the first round's (the band songs
 told by words had 98.1 without the check): the check withholds the hint where it would have changed most.
+
+## A correction, found on checking
+
+S was first chosen on the 470 files the first round's `score.py` called not kept out. Its `held` was wrong (a pattern
+with doubled backslashes: file names with a version number went to the wrong side): of its 26 "songs kept out of
+training" 8 are, and 13 of the 21 test songs here were among the 470. `fit.py`'s `group` is right (it agrees with the
+training data's own keys for all 1,846 files that have one). The table above is the 475 files that are truly not test
+songs; S = 0.2 is chosen on them as before. The test is not touched by the choice: in all 21 test songs with a named
+part the share is over 0.5, so every S here, and no check at all, gives the same 98.70.
+
+## Checked afterwards, and what the name rule misses
+
+A review of the code found the finder and the file reading sound (without a hint, 250 random pieces answer as on
+`main`), and one fault in the rule: a name was compared with the instruments' names by its letters alone, so "Lead
+Voice" was taken for "Lead 6 (voice)". Now the whole name is compared. No part of the 2,151 files is read differently
+for it, and on the 99 test songs `led_of_midi` names the same parts as `test.py`, so the numbers above hold.
+
+Left as measured, each a melody's name not recognised and never another's trusted:
+
+- a digit or underscore joined to the word ("Vocals_1", "Melody1"), an accent ("Mélodie"), and "voix";
+- names the words against catch by chance ("Bob Vocals" by "b v", "Charming melody" by "harm");
+- a file whose first track holds the notes, a one-track file among them: the first track's name is read as the title;
+- drums on the named track are not counted as a second part of it.

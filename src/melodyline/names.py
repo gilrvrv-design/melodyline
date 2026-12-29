@@ -46,11 +46,12 @@ INSTRUMENTS = """Acoustic Grand Piano|Bright Acoustic Piano|Electric Grand Piano
 |Applause|Gunshot"""
 
 
-def _letters(name: str) -> str:
-    return re.sub(r"[^a-z]", "", name.lower())
+def _plain(name: str) -> str:
+    """A name in small letters, its spaces one each."""
+    return " ".join(name.lower().split())
 
 
-_INSTRUMENTS = frozenset(_letters(name) for name in INSTRUMENTS.split("|"))
+_INSTRUMENTS = frozenset(_plain(name) for name in INSTRUMENTS.split("|"))
 
 
 class Part(NamedTuple):
@@ -82,4 +83,4 @@ def named_player(parts: list[Part]) -> int | None:
 def says_melody(name: str) -> bool:
     """Whether a track of this name is said to have the melody."""
     told = bool(SAYS.search(name)) and not SAYS_NOT.search(name)
-    return told and _letters(name) not in _INSTRUMENTS
+    return told and _plain(name) not in _INSTRUMENTS
