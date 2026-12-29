@@ -202,10 +202,18 @@ def test_a_hint_the_music_bears_out_is_leaned_towards():
 
 
 def test_a_hint_the_music_does_not_bear_out_is_not_used():
-    """The melody found without the hint has none of the said player's notes."""
+    """The melody found without the hint has none of the bass's notes, and a bass is no
+    melody's part."""
+    players = _three_players()
+    led = find_led(players, lead=2)
+    assert not led.used and led.share == 0 and led.melody == find_melody(players)
+
+
+def test_a_part_that_looks_like_the_melody_s_is_leaned_towards_though_the_melody_missed_it():
     players = _three_players()
     led = find_led(players, lead=1)
-    assert not led.used and led.melody == find_melody(players)
+    assert led.used and led.share < 0.2
+    assert sum(p == 1 for p, _ in led.melody) > sum(p == 1 for p, _ in find_melody(players))
 
 
 def test_with_two_players_there_is_no_hint():
