@@ -69,3 +69,19 @@ clusters make the detector the earlier trial lacked.
 - The practice records are excerpts, the test songs whole files; a file's picture is taken from 120 drawn judged
   notes in learning and from all notes at the test.
 - One way of picturing a file and one clustering method were tried.
+
+## The clusters again without loudness (`quiet.py`)
+
+The clue that told cluster 6 most from the other one-part cluster was loudness: every POP909 note here was given
+64 in preparing the files. So the clustering was run again without the 30 clues that change when every note is
+given one loudness (found by trying it on twelve band records). No model was taught; only where files fall.
+
+- Again 11 clusters (87 axes), much as before.
+- **Pop piano still has a cluster of its own**: 728 of the 848 POP909 learning songs, with one other file in it;
+  115 go to the other one-part cluster.
+- **The test files fall as before**: 52 of 61 pop songs in the pop cluster, and 1 of the 389 other one-part files
+  (before: 2); the others to the other one-part cluster (241) and two clusters of small groups.
+
+So the cluster does not rest on the loudness. It is still one collection: what else of POP909's making is in the
+clues (its played-in timing, its three-layer arrangements) cannot be taken out this way, and only pop piano from
+another source can tell.
