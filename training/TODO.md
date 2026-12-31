@@ -21,12 +21,12 @@ Found by assessment, not yet built. Each needs the trees taught again.
 
 # To try without a retraining
 
-- **The pop cluster's model beside 1.3.0.** Clusters found from the data put pop piano in one part in a cluster of
-  its own (`training/tried/clusters/`, branch `note-hint`). A file the clustering puts there gets that cluster's
-  model, every other file gets 1.3.0. Seen after the test on the same songs, so a lead and not a result: pop piano
-  +12.3 (+8.8 to +15.6, 61 songs), classical themes −0.55 (two files of 216), nothing else changed. Before it is
-  built: a test fixed beforehand on songs not seen, and pop piano in one part from another source than POP909, since
-  the cluster is 100% that collection and may have learned its ways.
+- **The pop cluster's model beside 1.3.0: checked, not worth building as it is.** Clusters found from the data put
+  POP909 in one part in a cluster of its own (`training/tried/clusters/`, branch `note-hint`), and sending that
+  cluster's files to its model gave pop piano +12.3 on POP909 test songs (seen after the test). But of 2,155 piano
+  pieces from two other collections, none falls in that cluster: it is the collection, not the kind. What is left
+  to try: pop piano with a known melody from another source (none is published; covers could be matched to band
+  files of the same songs), to see whether a model taught on POP909 finds its melody better than 1.3.0.
 - **Labelled piano music in one part of other kinds** (classical above all). The clustering sends such files to a
   cluster whose labelled files are bands flattened by program, and its model is 12 points under 1.3.0 on classical
   themes: a cluster is only as good as the labelled songs in it.

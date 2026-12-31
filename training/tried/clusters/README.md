@@ -85,3 +85,19 @@ given one loudness (found by trying it on twelve band records). No model was tau
 So the cluster does not rest on the loudness. It is still one collection: what else of POP909's making is in the
 clues (its played-in timing, its three-layer arrangements) cannot be taken out this way, and only pop piano from
 another source can tell.
+
+## Pop piano from elsewhere: where it falls (`land.py`)
+
+Two collections of piano pieces written down from recordings by program, read as one part with their own
+loudness; no truth is needed to see which cluster the mixture gives them.
+
+| | Files | In the pop cluster | In the other one-part cluster | In clusters of small groups |
+|---|---|---|---|---|
+| Pop1K7, pop piano covers | 1,747 | **0** | 1,695 | 52 |
+| Pianist8, eight pianists | 408 | **0** | 253 | 155 |
+
+The same without the loudness clues: 0 of 1,747 and 0 of 408. **The pop cluster is POP909, not pop piano**: not
+one pop piano piece from another source falls in it. So "the pop cluster's model beside 1.3.0" would leave such
+pieces with 1.3.0, and the gain on the pop test songs is a gain on POP909. Whether a model taught on POP909 finds
+the melody of other pop piano better than 1.3.0 needs pieces with a known melody; none are published (Pop1K7 has
+no titles; about twenty Pianist8 pieces are songs that Lakh has with a melody track, and could be matched).
