@@ -35,3 +35,31 @@ in for 1.3.0: it would need a file's kind to be known, or a check such as [the h
 - B300 learned from more notes than A300 as well as from other kinds.
 - A848 was taught in a run of its own (memory), with `fit.py` as it is here; the other three with the same steps
   before the songs' clues were put in one array.
+
+## A848 as a checked hint to 1.3.0 (`boost.py`; rules in [BOOST_RULES.md](BOOST_RULES.md))
+
+1.3.0 leans towards the notes A848 marks, where the melody found without them already agrees. The setting chosen
+for LStoM (chance above 0.5, strength 2, check 0.2), scored as it is on the test works:
+
+| | Pop piano 37 | Known tunes 18 | Classical themes 102 | Hymns 36 |
+|---|---|---|---|---|
+| 1.3.0 alone | 62.60 | 84.53 | 83.98 | 81.57 |
+| A848's marks alone | 78.17 | 35.78 | 24.42 | 37.54 |
+| always leaning | 68.56 | 84.19 | 84.00 | 81.04 |
+| leaning where the check passes | 68.56 | 84.30 | 83.98 | 81.42 |
+| change | +5.96 (+4.50 to +7.57) | −0.23 (−0.59 to 0.00) | 0.00 (−0.12 to +0.17) | −0.15 (−0.30 to −0.03) |
+
+Pop: 35 songs better, 1 worse. The hint is used in 37 of 37 pop songs, and also in 9 of 18 known tunes, 36 of 102
+classical themes and 22 of 36 hymns.
+
+**Choosing found nothing**: on the choosing works every one of the 18 settings is lower than 1.3.0 alone on some
+other kind (hymns 77.13 against 77.65 for the setting above; the strongest, A848's log odds at strength 1, has pop
+73.04 and classical themes 61.14 against 75.22). By the rule the round stops there, and no second test was run.
+
+**What it shows**
+- With numpy alone the checked hint gives pop +6, a point more than LStoM's marks gave (+5.1).
+- It is not free as LStoM's was: A848 marks notes in every kind, the check lets a third to a half of the other
+  kinds' files through, and each kind loses a little (0 to 0.5).
+- Leaning takes under half of what A848 knows (78.17 alone, 68.56 leaned). Leaning harder gets more on pop and
+  wrecks the rest. What is missing is not a stronger lean but a way to tell that a file is of A848's kind: the
+  agreement check does not tell that.
