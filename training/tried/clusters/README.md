@@ -101,3 +101,9 @@ one pop piano piece from another source falls in it. So "the pop cluster's model
 pieces with 1.3.0, and the gain on the pop test songs is a gain on POP909. Whether a model taught on POP909 finds
 the melody of other pop piano better than 1.3.0 needs pieces with a known melody; none are published (Pop1K7 has
 no titles; about twenty Pianist8 pieces are songs that Lakh has with a melody track, and could be matched).
+
+**Matching covers to band files, a first try.** 21 titled Pianist8 pieces (Clayderman, Hancock) were paired by
+title with 91 Lakh files of the same songs. 48 of the band files have no one track named as the melody; of the
+rest, the matcher of `training/sources/match.py` (made for versions that keep the beat) placed the melody in one
+cover, with half of its notes not known. The covers are played freely and have no beat grid, so this needs a
+matcher that follows the playing; not built.
