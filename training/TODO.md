@@ -9,3 +9,12 @@ Found by assessment, not yet built. Each needs the trees taught again.
   `training/tried/lstom/techniques/`.
 - **A player described over the whole song**, as the part picker does: against the best other player, not the
   others' mean, and its share of the top-sounding notes. From reading `partsys.py`; not measured.
+- **More labelled songs by self-labelling.** As SheetSage2 did for its melody labels (arXiv 2610.05336, appendix
+  B.2): the model labels unlabelled MIDI files, and a file is kept only where its melody matches one track closely
+  (theirs: onset F1 of 0.7 or more). The risk is a model teaching itself its own mistakes: a strict rule and test
+  songs kept apart. Their own melody labels are not published (the public MIDI AutoLabel Dataset has chords and keys
+  only, as read on 31 December 2026), so the labels would be ours to make. Not measured.
+- **A switch for which melody is meant.** The training sources do not agree (the singer's line, the singer with the
+  lead instrument, a right hand's top line). SheetSage2 gives its model a hint of the source's convention in
+  training and sets it at use. Here: a clue of the convention on every training note, chosen by the caller. Not
+  measured.
