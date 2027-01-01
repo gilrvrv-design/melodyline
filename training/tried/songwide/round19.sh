@@ -4,7 +4,7 @@
 H="$(cd "$(dirname "$0")" && pwd)"; T="$H/../.."   # training/
 P=${PYTHON:-python}; D="d.pkl d2.pkl d5.pkl d6.pkl d8.pkl d9_*.pkl d10_*.pkl d14_*.pkl"
 CAPS=lied=300,orch=300,pdmx=200,band=400,duo=250,pair=250,few=400,many=300,lakh=100,ens=150,flat=150,cho=400,real=700
-[ -f m_r19.pkl.rows.npy ] || OMP_NUM_THREADS=4 $P $T/fit/fit11.py rows m_r19.pkl $CAPS $D >> round19.log 2>&1 || { echo ROWSFAIL; tail -3 round19.log; exit 1; }
+[ -f m_r19.pkl.rows.npy ] || [ -f m_r19.pkl.first ] || OMP_NUM_THREADS=4 $P $T/fit/fit11.py rows m_r19.pkl $CAPS $D >> round19.log 2>&1 || { echo ROWSFAIL; tail -3 round19.log; exit 1; }
 [ -f m_r19.pkl.wide.npy ] || OMP_NUM_THREADS=4 $P $H/wide.py m_r19.pkl $D >> round19.log 2>&1 || { echo WIDEFAIL; tail -3 round19.log; exit 1; }
 for s in halves first second; do
   [ -f m_r19.pkl.$s ] && continue; [ $s = second ] && [ -f m_r19.pkl ] && continue

@@ -2,6 +2,10 @@
 
 Found by assessment, not yet built. Each needs the trees taught again.
 
+- **The whole song as clues: tried (round 19), better by its rule, not merged** (`training/tried/songwide/`,
+  branch `note-hint`). Each note gets its song's place on 81 axes found from the data. Classical themes +2.04
+  (+0.67 to +3.60), the other four kinds level. To do before it could ship: the practice parts (the Hub's songs
+  among them), files from no collection in the pool, and the library building the picture.
 - **Song-wide clues.** A note against the melody the model is already sure of over the whole song (its pitch and
   length against the sure melody's, song-wide and within four bars; the sure melody's share at this pitch class and
   at this pitch and place in the bar). As an add-on to 1.3.0 they gave +2.8 on pop piano in one part (+1.7 to +3.9,

@@ -16,6 +16,15 @@ def columns(A, wide, w):
     return X
 
 
+def in_place(rows, wide, w):
+    """The same, made inside the rows' own file where neither memory nor the disk holds a second table: each column's rows ``w`` (in order) are moved to the front,
+    a column after another, and the songs' places follow. The rows' file is no longer the rows after this."""
+    A = np.load(rows, mmap_mode="r"); n, clues = A.shape; at = A.offset; del A; m = len(w); M = np.memmap(rows, np.float64, "r+", offset=at)
+    for c in range(clues): M[c * m:(c + 1) * m] = np.array(M[c * n:(c + 1) * n][w])  # written before column c's own place, so nothing unread is lost
+    for k in range(wide.shape[1]): M[(clues + k) * m:(clues + k + 1) * m] = wide[w, k]
+    M.flush(); del M; return np.memmap(rows, np.float64, "r", offset=at, shape=(m, clues + wide.shape[1]), order="F")
+
+
 beside = lambda x, z: np.hstack([x, np.tile(z, (len(x), 1))])  # a song's rows with its place on the axes
 
 if __name__ == "__main__":
@@ -23,14 +32,15 @@ if __name__ == "__main__":
     step, out, base, wt = sys.argv[1], sys.argv[2], sys.argv[3], float(sys.argv[4]); files = sys.argv[5:]; tick = lambda *a: print(step, *a, round(time.time() - t), "s", flush=True)
     y = np.load(base + ".y.npy"); n0, Y = int(y[0]), y[1:].astype(bool); r = np.random.default_rng(3)
     if step in ("halves", "first"):
-        A = np.load(base + ".rows.npy", mmap_mode="r"); wide = np.load(base + ".wide.npy"); old = kinds(base)
+        A = np.load(base + ".rows.npy", mmap_mode="r"); wide = np.load(base + ".wide.npy", mmap_mode="r"); old = kinds(base)
         if step == "halves":
             half = []
             for k, among in ((0, np.arange(n0, len(Y))), (1, np.arange(n0))):
                 w = some(old, among, HALF, r); half.append(big(640, 48, k).fit(columns(A, wide, w), Y[w], sample_weight=np.where(old[w], wt, 1.))); gc.collect(); tick(k, len(w))
             pickle.dump(half, open(out + ".halves", "wb"))
         else:
-            w = some(old, np.arange(len(Y)), FULL, r); pickle.dump(big(900, 63, 2).fit(columns(A, wide, w), Y[w], sample_weight=np.where(old[w], wt, 1.)), open(out + ".first", "wb")); tick(len(w))
+            w = some(old, np.arange(len(Y)), FULL, r); weight = np.where(old[w], wt, 1.); del A
+            pickle.dump(big(900, 63, 2).fit(in_place(base + ".rows.npy", wide, w), Y[w], sample_weight=weight), open(out + ".first", "wb")); os.remove(base + ".rows.npy"); tick(len(w))
     if step == "second":
         half = pickle.load(open(out + ".halves", "rb")); T = pickle.load(open(base + ".songs", "rb")); Z = pickle.load(open(base + ".axes", "rb"))[2]
         isold = np.array([d[1].split(":")[0] in OLD for d in T]); keep = set(np.where(isold)[0]) | set(r.permutation(np.where(~isold)[0])[:KEPT].tolist()); jobs = []; i = 0
