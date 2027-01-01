@@ -47,7 +47,7 @@ if __name__ == "__main__":
         for name, w in rows.items():
             for h in (0, 1): j = w[half[w] == h]; keep(d, f"first_{name}_{h}", trees(np.asarray(X[j]), y[j])); print(name, h, len(j), flush=True)
     if stage == "around":
-        c, own = load(d, "cluster"); first = {(n, h): load(d, f"first_{n}_{h}") for n in ["G"] + [f"C{k}" for k in own] for h in (0, 1)}
+        c, own = load(d, "cluster"); first = {(n, h): load(d, f"first_{n}_{h}") for n in ["G"] + [f"C{k}" for k in own] for h in (0, 1) if os.path.exists(f"{d}/first_{n}_{h}.pkl")}  # a model taught before is left as it is
         at = np.r_[0, np.cumsum([len(m["rows"]) for m in M])]; out = {"G": None, "C": None}; source = None
         for i, m in enumerate(M):
             if m["source"] != source and m["source"] != "pop": source = m["source"]; D = pickle.load(open(f"{sys.argv[3]}/{source}", "rb")); print(source, i, flush=True)
@@ -59,7 +59,7 @@ if __name__ == "__main__":
                 a = chances_around(notes, first[name, 1 - m["fold"]].predict_proba(clues)[:, 1])[where[m["rows"]]]
                 if out[tag] is None: out[tag] = np.full((at[-1], a.shape[1]), np.nan, np.float32)
                 out[tag][at[i]:at[i + 1]] = a
-        np.save(d + "/around_G.npy", out["G"]); np.save(d + "/around_C.npy", out["C"])
+        [np.save(d + f"/around_{tag}.npy", a) for tag, a in out.items() if a is not None]
     if stage == "second":
         c, own = load(d, "cluster"); rows = load(d, "rows"); X = np.load(d + "/X.npy", mmap_mode="r")
         for name, w in rows.items():
