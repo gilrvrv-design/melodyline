@@ -1,11 +1,12 @@
 """The scores labelled by their words as a data file of the training: d18.py <folder of PDMX .json> <built folder of build.py> d18.pkl
 A record is (song, kind, notes, y, beats in a bar, clues), as training/README.md says."""
-import glob, json, os, pickle, sys
-sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")]
+import glob, importlib.util, json, os, pickle, sys
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, "..", ".."))
 from work import CODE  # noqa: F401  (puts the training's folders on the path)
 import numpy as np
 from base import feats2
-from build import labelled
+spec = importlib.util.spec_from_file_location("words_build", os.path.join(HERE, "build.py")); words_build = importlib.util.module_from_spec(spec); spec.loader.exec_module(words_build)  # training/data has a build.py too
+labelled = words_build.labelled
 
 if __name__ == "__main__":
     out = []
