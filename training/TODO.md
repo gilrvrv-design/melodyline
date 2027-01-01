@@ -31,6 +31,9 @@ Found by assessment, not yet built. Each needs the trees taught again.
   `works/`, `splits/`, branch `note-hint`): by looks, by score, and by splits kept only if confirmed. What decided
   each time was whether the pool holds labelled music like the file. Not worth another way of grouping before the
   pool holds such music; the song's picture as clues to one model (first entry above) is the untried route.
-- **Labelled piano music in one part of other kinds** (classical above all). The clustering sends such files to a
-  cluster whose labelled files are bands flattened by program, and its model is 12 points under 1.3.0 on classical
-  themes: a cluster is only as good as the labelled songs in it.
+- **Labelled piano music in one part of other kinds** (classical above all): what every way of grouping lacked.
+  Ways to get it without marking by hand: (1) piano scores with the words under the melody: PDMX's table lists
+  254,077 scores, 5,990 of one piano part with words (duplicates removed), of which 758 have words under 10 to 60%
+  of their notes (551 of 200 notes or more; the others are a melody alone, 1,711, or a few words, 3,487). Not yet
+  opened: whether a word can be tied to its note or only to its moment. (2) sung scores with the singer's staff
+  put into the piano's (about 1,300 here already). (3) self-labelling, in the to-do above.
