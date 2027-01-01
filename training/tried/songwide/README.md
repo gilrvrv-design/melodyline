@@ -29,9 +29,6 @@ zero on another (the scores with words, `../words`, gave classical +1.35 and cos
 
 ## Limits
 
-- The practice parts (`exam3.py`: the Hub's songs, piano, ensembles, bands, pop) were **not run**: that script
-  gives a model the 412 clues only. Round 18 was lower on three of the Hub's seven songs while level on the test;
-  the same could be so here and is not known.
 - These test songs were scored in several trials, and the idea comes from the cluster trial, which saw them.
 - A picture that tells the collection lets the model learn each collection's habit of labelling. A file from no
   collection in the pool (as a user's upload) is the case not tested here.
@@ -39,3 +36,30 @@ zero on another (the scores with words, `../words`, gave classical +1.35 and cos
   beside the trees); nothing of that is written. Not merged, not shipped.
 - The run: the first trees' table did not fit in memory with the 81 columns added, nor twice on the disk, so it
   is made inside the rows' own file (`fit19.in_place`; same rows, same numbers).
+
+## The practice parts, run afterwards
+
+`exam3.py` now tells such a model each song's place (`wide.told`). Round 14 (1.3.0), then round 19; for the record
+round 18 (`../words`) is the middle number.
+
+| Part | songs | round 14 | round 18 | round 19 |
+|---|---|---|---|---|
+| the Hub's songs (mean of 11) | 11 | 95.3 | 93.5 | **93.0** |
+| band | 55 | 94.8 | 94.6 | 94.6 |
+| pop: plain, bar, note | 50 | 99.2, 98.8, 96.8 | 99.2, 98.8, 96.7 | 99.2, 98.8, 96.5 |
+| piano: rag one, shared, fills | 6 | 98.4, 98.6, 98.6 | 98.5, 98.4, 98.5 | 98.5, 98.6, 98.7 |
+| piano: classical one, shared, fills | 30 | 94.0, 96.1, 95.9 | 94.6, 96.0, 95.7 | 94.0, 96.9, 96.0 |
+| chorales | 40 | 100 | 100 | 100 |
+| ensembles: rag | 6 | 96.0 | 95.1 | **97.9** |
+| ensembles: classical | 30 | 84.7 | 85.8 | **87.3** |
+| ensembles: songs | 100 | 92.9 | 92.8 | 93.6 |
+| ensembles: orchestra | 42 | 88.5 | 87.7 | 89.4 |
+| bands with parts put flat | 55 | 64.3 | 64.1 | **61.9** |
+
+Lower by more than 1 point: **the Hub's songs** (five of eleven: fur-elise 83.7 / 76.9, ode-to-joy 96.7 / 89.4,
+rain 100 / 94.2, brahms-lullaby 89.7 / 86.8, the-entertainer 83.4 / 81.0; none higher) and **flat bands**
+(−2.4; 15 songs better, 36 worse). Higher by more than 1: ensembles of rags (+1.9) and classical pieces (+2.6).
+
+The Hub's songs fall in round 18 and in round 19 alike, on the same songs by about as much, although the two
+rounds add different things. That points at something they share and round 14 does not, which is not known: a
+control (round 14 taught again here, unchanged) would tell the additions from the teaching again.

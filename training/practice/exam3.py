@@ -5,7 +5,12 @@ from songs import *
 from fit2 import ctx2,P1
 import music21
 MS=[]
-def load(ms): MS[:]=[pickle.load(open(m,'rb')) for m in ms]
+def load(ms):
+    """The models; one with a file of axes beside it (<model>.axes, tried/songwide) is told each song's place on them."""
+    MS[:]=[pickle.load(open(m,'rb')) for m in ms]
+    for i,m in enumerate(ms):
+        if os.path.exists(m+'.axes'):
+            sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','tried','songwide')); from wide import told; MS[i]=told(MS[i],pickle.load(open(m+'.axes','rb')))
 def high(N):
     t={}
     for i in range(len(N)):

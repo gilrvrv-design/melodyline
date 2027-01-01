@@ -18,6 +18,21 @@ def place(kept, clues):
     scale, axes = kept[:2]; return axes.transform(scale.transform([picture(clues)]))[0].astype(np.float32)
 
 
+class Told:
+    """Trees that are given a song's place on the axes beside their own clues. The first of a pair finds the place from the song's clues; the second uses the same."""
+
+    def __init__(self, trees, kept, where): self.trees, self.kept, self.where = trees, kept, where
+
+    def predict_proba(self, X):
+        if X.shape[1] == 412: self.where[:] = [place(self.kept, X)]
+        return self.trees.predict_proba(np.hstack([X, np.tile(self.where[0], (len(X), 1))]))
+
+
+def told(pair, kept):
+    """A pair of first and second trees taught with the axes, as a pair that takes the clues alone (a song at a time, its clues with -99 for missing)."""
+    where = [None]; return Told(pair[0], kept, where), Told(pair[1], kept, where)
+
+
 if __name__ == "__main__":
     import fit11, fit2
     from fit11 import clean, fold, used
