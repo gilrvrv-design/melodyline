@@ -19,9 +19,10 @@ def stack(L, of): X = np.vstack([of(s) for s in L]); y = np.concatenate([s["trut
 
 def taught(L):
     """First and second trees from the songs ``L``; the second learn from first chances given by trees that did not see the song.
-    The songs' clues are put in one array, and each song then reads its rows of it, to save memory."""
-    big = np.concatenate([s.pop("clues") for s in L]); at = np.cumsum([0] + [len(s["truth"]) for s in L]); unseen = {}
-    for s, a, b in zip(L, at, at[1:]): s["clues"] = big[a:b]
+    The songs' clues are put in one array (a file in MELODYLINE_SCRATCH, if that is set), and each song then reads its rows of it, to save memory."""
+    at = np.cumsum([0] + [len(s["truth"]) for s in L]); shape = (at[-1], L[0]["clues"].shape[1]); unseen = {}
+    big = np.lib.format.open_memmap(os.environ["MELODYLINE_SCRATCH"] + "/clues.npy", "w+", np.float32, shape) if "MELODYLINE_SCRATCH" in os.environ else np.empty(shape, np.float32)  # on disk where memory is short
+    for s, a, b in zip(L, at, at[1:]): big[a:b] = s.pop("clues"); s["clues"] = big[a:b]  # one song at a time: two copies of all the clues do not fit
     y = np.concatenate([s["truth"] for s in L]); ok = y >= 0; half = np.repeat(np.arange(len(L)) % 2, np.diff(at))
     for h in (0, 1):
         m = trees(big[ok & (half != h)], y[ok & (half != h)])

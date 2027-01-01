@@ -31,9 +31,10 @@ Found by assessment, not yet built. Each needs the trees taught again.
   `works/`, `splits/`, branch `note-hint`): by looks, by score, and by splits kept only if confirmed. What decided
   each time was whether the pool holds labelled music like the file. Not worth another way of grouping before the
   pool holds such music; the song's picture as clues to one model (first entry above) is the untried route.
-- **Labelled piano music in one part of other kinds** (classical above all): what every way of grouping lacked.
-  Ways to get it without marking by hand: (1) piano scores with the words under the melody: PDMX's table lists
-  254,077 scores, 5,990 of one piano part with words (duplicates removed), of which 758 have words under 10 to 60%
-  of their notes (551 of 200 notes or more; the others are a melody alone, 1,711, or a few words, 3,487). Not yet
-  opened: whether a word can be tied to its note or only to its moment. (2) sung scores with the singer's staff
-  put into the piano's (about 1,300 here already). (3) self-labelling, in the to-do above.
+- **For the next retraining's pool: PDMX's piano scores with the words under the melody** (`training/tried/words/`,
+  branch `note-hint`; `build.py` makes them). 548 scores, 337,813 notes, labelled by their words (the highest note
+  where several start at a word). A model taught on them alone is level with 1.3.0 on known tunes, classical
+  themes and hymns in one part (+0.6, +1.0, −0.4 on the test works) and 3.5 under it on pop; as a hint it gives
+  classical themes +1.6 and pop −1.25. To do: add them to the pool as a kind of their own beside 1.3.0's records,
+  by its recipe, and test as every round is tested. More of the same: sung scores with the singer's staff put
+  into the piano's (about 1,300 here already); self-labelling (above).
