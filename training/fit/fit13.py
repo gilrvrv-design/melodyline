@@ -10,7 +10,7 @@ def some(old,among,n,r):
     """Every row of the first kinds among these, and others up to n."""
     o=among[old[among]]; return np.sort(np.r_[o,r.permutation(among[~old[among]])[:n-len(o)]])
 if __name__=='__main__':
-    fit2.CAPS.update({k:1 for k in 'lied orch pdmx band duo pair few many lakh ens flat cho real words'.split()}); t=time.time(); step,out,base,wt=sys.argv[1],sys.argv[2],sys.argv[3],float(sys.argv[4]); files=sys.argv[5:]; tick=lambda *a:print(step,*a,round(time.time()-t),'s',flush=True)
+    fit2.CAPS.update({k:1 for k in 'lied orch pdmx band duo pair few many lakh ens flat cho real words self'.split()}); t=time.time(); step,out,base,wt=sys.argv[1],sys.argv[2],sys.argv[3],float(sys.argv[4]); files=sys.argv[5:]; tick=lambda *a:print(step,*a,round(time.time()-t),'s',flush=True)
     y=np.load(base+'.y.npy'); n0,Y=int(y[0]),y[1:].astype(bool); r=np.random.default_rng(3)
     if step in('halves','first'):
         A=np.load(base+'.rows.npy',mmap_mode='r'); old=kinds(base)
