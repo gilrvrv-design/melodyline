@@ -60,6 +60,12 @@ Lower by more than 1 point: **the Hub's songs** (five of eleven: fur-elise 83.7 
 rain 100 / 94.2, brahms-lullaby 89.7 / 86.8, the-entertainer 83.4 / 81.0; none higher) and **flat bands**
 (−2.4; 15 songs better, 36 worse). Higher by more than 1: ensembles of rags (+1.9) and classical pieces (+2.6).
 
-The Hub's songs fall in round 18 and in round 19 alike, on the same songs by about as much, although the two
-rounds add different things. That points at something they share and round 14 does not, which is not known: a
-control (round 14 taught again here, unchanged) would tell the additions from the teaching again.
+**The control.** Round 14 taught again here, unchanged, gives 1.3.0's trees byte for byte (`cmp` with
+`trees.npz`'s source) and the same score on every one of the Hub's songs. So the teaching again changes nothing:
+the Hub's songs fall because of what each round added, in round 18 (the scores with words) and in round 19 (the
+song's place) alike, on the same five songs. They are short two-hand pieces that 1.3.0 gets nearly right, and
+either change to what the trees learn moves them.
+
+**So, with the practice parts counted:** round 19 gains on classical themes (+2.0) and ensembles (+1 to +2.6),
+and loses on the Hub's own songs (−2.3 in the mean, five of eleven) and flat bands (−2.4). Better by the test's
+rule; not better for the Hub as it stands.
