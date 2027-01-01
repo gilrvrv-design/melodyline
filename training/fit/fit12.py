@@ -3,7 +3,7 @@ import os,sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__
 from work import CODE,DUET,SRC,WORK
 import sys,pickle,time,numpy as np
 from fit11 import *
-OLD={'pop','cmu','folk','rag','cla','real'}
+OLD={'pop','cmu','folk','rag','cla','real','words'}   # words: round 18 (tried/words); no such records in round 14
 def kinds(base):
     """Each row's kind, in the order the rows are kept on disk."""
     T=pickle.load(open(base+'.songs','rb')); K=np.concatenate([np.full(len(d[4]),d[1].split(':')[0] in OLD) for d in T]); F=np.concatenate([np.full(len(d[4]),fold(d[0]),np.int8) for d in T])
