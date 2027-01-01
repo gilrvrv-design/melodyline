@@ -18,6 +18,9 @@ Found by assessment, not yet built. Each needs the trees taught again.
   (theirs: onset F1 of 0.7 or more). The risk is a model teaching itself its own mistakes: a strict rule and test
   songs kept apart. Their own melody labels are not published (the public MIDI AutoLabel Dataset has chords and keys
   only, as read on 31 December 2026), so the labels would be ours to make. Not measured.
+  Tried for pop piano (`training/tried/selflabel/`): the POP909 model labelling Pop1K7's 1,747 covers is sure of
+  90% of the notes in 5 of them only (73% at the median), so nothing was learned from them. Self-labelling needs
+  a labeller that knows the music, or a second witness as SheetSage2's track match; pop piano has neither.
 - **A switch for which melody is meant.** The training sources do not agree (the singer's line, the singer with the
   lead instrument, a right hand's top line). SheetSage2 gives its model a hint of the source's convention in
   training and sets it at use. Here: a clue of the convention on every training note, chosen by the caller. Not
