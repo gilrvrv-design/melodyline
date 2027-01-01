@@ -35,6 +35,6 @@ Found by assessment, not yet built. Each needs the trees taught again.
   branch `note-hint`; `build.py` makes them). 548 scores, 337,813 notes, labelled by their words (the highest note
   where several start at a word). A model taught on them alone is level with 1.3.0 on known tunes, classical
   themes and hymns in one part (+0.6, +1.0, −0.4 on the test works) and 3.5 under it on pop; as a hint it gives
-  classical themes +1.6 and pop −1.25. To do: add them to the pool as a kind of their own beside 1.3.0's records,
-  by its recipe, and test as every round is tested. More of the same: sung scores with the singer's staff put
+  classical themes +1.6 and pop −1.25. Added to the pool by 1.3.0's recipe (round 18): classical themes +1.35
+  (+0.49 to +2.45), pop piano −1.23 (−1.86 to −0.61), the rest level; not better by the rule, not merged. More of the same: sung scores with the singer's staff put
   into the piano's (about 1,300 here already); self-labelling (above).

@@ -68,3 +68,32 @@ on the test works.
 - The scores are songs, not instrumental piano music; no score of the test's own collections is among them as far
   as shared notes show (one was dropped).
 - These test works have been scored in several trials.
+
+## The retraining with the scores in the pool (round 18)
+
+Rules: [RETRAIN_RULES.md](RETRAIN_RULES.md). Round 14's recipe with `d18.pkl` (548 scores, kind `words`, at most
+400 notes each, weight 4): 19,067 records, 3,424,782 rows. Scored once by `score18.py` (melodyline's own line with
+the shipped trees and with round 18's; the carrier's trees are the shipped ones for both).
+
+| Kind | songs | 1.3.0 | round 18 | difference (95%) |
+|---|---|---|---|---|
+| classical themes | 216 | 79.36 | 80.71 | **+1.35** (+0.49 to +2.45) |
+| hymns | 130 | 78.74 | 78.93 | +0.19 (−0.30 to +0.67) |
+| known tunes | 43 | 86.80 | 86.90 | +0.10 (−0.25 to +0.41) |
+| pop piano | 61 | 62.19 | 60.96 | **−1.23** (−1.86 to −0.61) |
+| bands (several parts) | 99 | 94.23 | 93.99 | −0.25 (−0.82 to +0.17) |
+
+**Not "better" by the rule**: classical themes gain, and pop piano is under by more than 0.5.
+
+Practice parts, round 14 then round 18: band 94.8 / 94.6; pop 99.2 / 99.2, 98.8 / 98.8, 96.8 / 96.7; piano within
+0.6 either way; chorales 100 / 100; ensembles: rag 96.0 / 95.1, classical 84.7 / 85.8 (+1.1), songs 92.9 / 92.8,
+orchestra 88.5 / 87.7, flat bands 64.3 / 64.1. Lower by more than 1 point: three of the Hub's seven songs
+(ode-to-joy 96.7 / 90.2, rain 100 / 97.0, the-entertainer 83.4 / 80.8; mean of the seven 95.3 / 93.5).
+
+What it says: the scores move one model towards the music they resemble (classical themes) and away from pop
+piano, as the models of their own did, only less. One model does not hold both; the gain is real and small, and
+it is paid for elsewhere. Not merged, not shipped.
+
+A note on the run: the first attempt stopped at the second trees, because this machine's scikit-learn had become
+1.9.1 and 1.3.0 was taught with 1.10.0 (1.9.1 refuses a column that is always missing). The whole teaching was
+run again with 1.10.0; nothing of the first attempt was scored.
