@@ -12,7 +12,7 @@ from fit13 import HALF, KEPT, big, some
 def columns(A, wide, w):
     """The rows ``w`` of the table on disk and of the songs' places, side by side in memory."""
     X = np.empty((len(w), A.shape[1] + wide.shape[1]), np.float64, order="F"); X[:, A.shape[1]:] = wide[w]
-    for c in range(0, A.shape[1], 16): X[:, c:c + 16] = A[w, c:c + 16]
+    for c in range(0, A.shape[1], 16): X[:, c:min(c + 16, A.shape[1])] = A[w, c:c + 16]
     return X
 
 
