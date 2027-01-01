@@ -4,10 +4,13 @@ from work import CODE,DUET,SRC,WORK
 from songs import *
 from fit2 import ctx2,P1
 import music21
-MS=[]
+MS=[]; MORE=[]   # the models, and for each what its second trees are given beside the chances around (None: nothing)
 def load(ms):
     """The models; one with a file of axes beside it (<model>.axes, tried/songwide) is told each song's place on them."""
     MS[:]=[pickle.load(open(m,'rb')) for m in ms]
+    MORE[:]=[None]*len(ms)
+    for i,m in enumerate(ms):
+        if os.path.exists(m+'.sure'): sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','tried','sure')); from sure import against_sure; MORE[i]=against_sure   # tried/sure
     for i,m in enumerate(ms):
         if os.path.exists(m+'.axes'):
             sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','tried','songwide')); from wide import told; MS[i]=told(MS[i],pickle.load(open(m+'.axes','rb')))
@@ -19,7 +22,7 @@ def high(N):
     return list(t.values())
 def judge(N,y,b,X=None,within=False):
     X=feats2(N,b) if X is None else X; o=[]; bb=(N[:,0]/b).astype(int); known=np.asarray(y).astype(int)>=0; y=np.asarray(y).astype(int)==1; sing=set(bb[y]); c=lambda k:f1(N,y,[i for i in k if (not within or bb[i] in sing) and known[i]])
-    for m1,m2 in MS: p=P1(m1,X); p=m2.predict_proba(ctx2(N,b,p))[:,1]; o.append(c(path(N,p,.5,.05,0)))
+    for (m1,m2),more in zip(MS,MORE): p=P1(m1,X); p=m2.predict_proba(ctx2(N,b,p) if more is None else np.hstack([ctx2(N,b,p),more(N[:,0],N[:,1],N[:,2],b,p)]))[:,1]; o.append(c(path(N,p,.5,.05,0)))
     return o+[c(high(N))]
 def do(a):
     k=a[0]
