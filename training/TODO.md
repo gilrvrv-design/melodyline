@@ -27,6 +27,10 @@ Found by assessment, not yet built. Each needs the trees taught again.
   pieces from two other collections, none falls in that cluster: it is the collection, not the kind. What is left
   to try: pop piano with a known melody from another source (none is published; covers could be matched to band
   files of the same songs), to see whether a model taught on POP909 finds its melody better than 1.3.0.
+- **Grouping the songs, a model for each group: three ways tried, none helps off POP909** (`training/tried/clusters/`,
+  `works/`, `splits/`, branch `note-hint`): by looks, by score, and by splits kept only if confirmed. What decided
+  each time was whether the pool holds labelled music like the file. Not worth another way of grouping before the
+  pool holds such music; the song's picture as clues to one model (first entry above) is the untried route.
 - **Labelled piano music in one part of other kinds** (classical above all). The clustering sends such files to a
   cluster whose labelled files are bands flattened by program, and its model is 12 points under 1.3.0 on classical
   themes: a cluster is only as good as the labelled songs in it.
