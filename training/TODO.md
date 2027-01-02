@@ -6,11 +6,11 @@ Found by assessment, not yet built. Each needs the trees taught again.
   branch `note-hint`). Each note gets its song's place on 81 axes found from the data. Classical themes +2.04
   (+0.67 to +3.60), the other four kinds level. To do before it could ship: the practice parts (the Hub's songs
   among them), files from no collection in the pool, and the library building the picture.
-- **Song-wide clues.** A note against the melody the model is already sure of over the whole song (its pitch and
-  length against the sure melody's, song-wide and within four bars; the sure melody's share at this pitch class and
-  at this pitch and place in the bar). As an add-on to 1.3.0 they gave +2.8 on pop piano in one part (+1.7 to +3.9,
-  61 songs) and no loss elsewhere; with several parts nothing moved. Branch `note-hint`,
-  `training/tried/lstom/techniques/`.
+- **A note against the sure melody: tried in the trees (round 21), better by its rule, not merged**
+  (`training/tried/sure/`, branch `note-hint`; the add-on trial is `training/tried/lstom/techniques/`, T3). Five
+  clues beside the chances around, second trees only. Pop piano +1.12 (+0.62 to +1.63), hymns −0.37 (−0.72 to
+  −0.04), the rest level; the Hub's songs level, ensembles of songs −1.0. To ship it the library needs the five
+  clues between its two passes.
 - **A player described over the whole song**, as the part picker does: against the best other player, not the
   others' mean, and its share of the top-sounding notes. From reading `partsys.py`; not measured.
 - **More labelled songs by self-labelling.** As SheetSage2 did for its melody labels (arXiv 2610.05336, appendix
@@ -21,6 +21,9 @@ Found by assessment, not yet built. Each needs the trees taught again.
   Tried for pop piano (`training/tried/selflabel/`): the POP909 model labelling Pop1K7's 1,747 covers is sure of
   90% of the notes in 5 of them only (73% at the median), so nothing was learned from them. Self-labelling needs
   a labeller that knows the music, or a second witness as SheetSage2's track match; pop piano has neither.
+  A second witness found for Chinese pop: POP909's melody picks the singer's part out of a band file of the same
+  song without doubt (11 of 13 Lakh files of the same title: one part shares 42% to 94% of the melody's runs, no
+  other more than 8%). Only 11 such files are open; larger collections are behind logins.
 - **A switch for which melody is meant.** The training sources do not agree (the singer's line, the singer with the
   lead instrument, a right hand's top line). SheetSage2 gives its model a hint of the source's convention in
   training and sets it at use. Here: a clue of the convention on every training note, chosen by the caller. Not
